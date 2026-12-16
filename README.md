@@ -1,73 +1,54 @@
-# Nubia NX733J — base de dispositivo Android
+# LineageOS 23.2 for Nubia Z70S Ultra (`NX733J`)
 
-Árbol independiente de TWRP para Nubia Z70 Ultra NX733J / PQ84A01, con producto
-LineageOS 23.2. La capa `nx733j.mk` se separa del wrapper `lineage_nx733j.mk`.
-La adaptación a otras ROM, incluida crDroid, no está hecha.
+Device configuration for **Nubia Z70S Ultra (`NX733J` / Qualcomm Snapdragon 8 Elite `SM8750` `sun`)**, running **LineageOS 23.2 (Android 16)** as a daily-driver build with Pixel UI/features, ported OEM hardware apps, and hardware-calibrated audio/haptics.
 
-## Estado
+## Hardware Specifications
 
-Revisión documental: 2026-10-23. Los artefactos y validaciones de build citados
-abajo están registrados hasta el 2026-09-30; no pude reabrir WSL ni verificar
-esos binarios en esta revisión. Antes de esta actualización documental, el repo local estaba sincronizado con
-`origin/lineage-23.2`; el detalle del commit se registra en Git.
+| Component | Details |
+|---|---|
+| **SoC** | Qualcomm Snapdragon 8 Elite (`SM8750` / `sun`) |
+| **Display** | 6.85" AMOLED, `1216 x 2688`, 60 / 90 / 120 / 144 Hz, HDR10 / HLG, Color modes (`Natural`, `Boosted`, `Saturated`, `Adaptive`), `LiveDisplay` HSIC adjustment |
+| **Memory & Storage** | 16 GB LPDDR5X RAM (`12 GB` zram), UFS 4.0 |
+| **Biometrics** | Optical Under-Display Fingerprint (custom HBM + luminance-matched mask compensation in `KeyHandler` + `PartsApp`) |
+| **Cameras** | 5-camera array via ported stock `NubiaCamera` (`ro.vendor.qti.va_aosp.support=1`) |
+| **Audio** | Stereo speakers + Awinic `aw882xx` amps, 11-band microphone-calibrated `DynamicsProcessing` DSP (`SpeakerAudioEnhancer`, `DTS:X Ultra` & `AudioFX` removed) |
+| **Haptics** | Awinic `aw8692x` LRA (`f0 = 165.5 Hz`), `0xD4` default gain + RAM-index-tuned AOSP patterns |
+| **Connectivity** | `WCN7861` Wi-Fi 7 (STA+STA concurrency, 6 GHz WPA3/SAE SoftAP), Bluetooth 5.4 / LE Audio, Dual nano-SIM, `ST54L` NFC, Consumer IR emitter |
+| **Battery & Charging** | 6600 mAh, bypass charge separation, charge limit, turbo charge (`NubiaDeviceService` + QS tiles) |
+| **USB / Video** | USB-C DisplayPort (`config_isDesktopModeSupported=true`) |
+| **Kernel** | Stock Google GKI `android15-6.6` (`6.6.92-ab13944661`) + preserved stock `vendor`, `odm`, `vendor_dlkm`, `system_dlkm` |
 
-Se registran como completados offline:
+## What Works & Features
 
-- `bootimage vendorbootimage dtboimage` (2026-09-27), con comparaciones de
-  kernel, DTB y payload DTBO contra stock.
-- `target_files` y su auditoría de payload (2026-09-29).
-- OTA `bacon` final (2026-09-30),
-  `lineage-23.2-20260930-UNOFFICIAL-nx733j.zip`, 2.458.851.521 bytes,
-  SHA-256 `fdf7202e5d1d48ae039c7d0515c446a57caab82fd0a114f481273f81baee01d5`.
-- Matriz VINTF de 126 HAL y validación `checkvintf --check-compat`:
-  `COMPATIBLE (rc=0)` contra vendor/odm stock.
-- Vendor ramdisk con fstab de primera etapa sin `formattable`, blocklist,
-  bootconfig y 306 módulos contrastados con referencias.
+- **Boot & SELinux:** Enforcing SELinux on slot A (`super` non-virtual A/B with `lpmake`, leaving stock MyOS on slot B as fallback).
+- **Nubia Hardware Controls (`NubiaParts` & native Settings):**
+  - Side slider & two-stage Camera key (31 custom actions, double full-press, half-press hold delay, native camera passthrough, screen-off actions, `NubiaParts` Material 3 UI under *System -> Buttons -> Additional buttons*).
+  - Battery controls integrated into Settings (Charge Separation, auto-enable at level, auto-off, charge limit, Turbo Charge) + 5 Quick Settings tiles.
+  - Gestures, Game Space, KeyMapCenter, Gamepad, Material You IR Remote, OpenEUICC (under *Network & internet*).
+- **Pixelified Experience:**
+  - `NexusLauncherRelease`, `WallpaperPickerGoogleRelease`, Pixel clocks (`SystemUIClocks-*`), `MagicPortraitWallpapers` (patched non-SVE TFLite lib for Oryon), `SoundPickerPrebuilt` + Pixel sounds, `RecorderPrebuilt`, `FilesGoogle` (with `DocumentsUI` launcher icon hidden while keeping SAF intact), `AndroidSystemIntelligence`, Circle to Search, Google Dialer / Messages / Photos / Chrome / Gboard / SafetyHub.
+- **Display & Tuning:**
+  - Linearized brightness slider curve (`sys.brightness.disable_gamma_conversion=true`), transparent default navigation bar (`config_navBarDefaultTransparent=true`), `LiveDisplay` `PictureAdjustment`, 60–144 Hz refresh rate selector, pure black dark theme & system font/icon shape selectors.
 
-Estos resultados son de build o validación offline. **No hay ROM arrancada o
-validada en el teléfono; la ROM no se ha flasheado.** La OTA está firmada con
-claves de desarrollo; la aceptación del bootloader y la política de release no
-están validadas.
+## Repositories & Architecture
 
-La síntesis de pendientes y sus evidencias está en
-[BRINGUP_STATUS](docs/BRINGUP_STATUS.md); el historial y los detalles del build,
-en [BUILD-ADAPTER](docs/BUILD-ADAPTER.md). El build exige las entradas privadas
-descritas en `BoardConfigBringup.mk`; no guardes sus claves ni binarios en Git.
+- **Device tree:** [`patynowskim/android_device_nubia_nx733j`](https://github.com/patynowskim/android_device_nubia_nx733j)
+- **Vendor stub:** [`patynowskim/proprietary_vendor_nubia_nx733j`](https://github.com/patynowskim/proprietary_vendor_nubia_nx733j) — intentionally minimal (Soong namespace stub only), because `vendor`, `odm`, `vendor_dlkm`, `system_dlkm`, kernel `Image`, `dtb`, and `dtbo` are consumed as preserved stock images via `NX733J_PROVIDER_DIR` / `NX733J_PRESERVED_MK` (`BoardConfigBringup.mk`), while ported system/product APKs live in `prebuilt/` (excluded from Git via `.gitignore` when exceeding GitHub's file size limit).
+- **Platform patches:** [`patynowskim/nx733j_lineage_patches`](https://github.com/patynowskim/nx733j_lineage_patches) (`frameworks/base`, `lineage-sdk`, `Settings`, `LineageParts`, `build/soong`, `Permission`, `overlays/Lineage`, plus `apply-patches.sh` and `nx733j.xml`).
 
-## Pendientes antes de una prueba de instalación
+## Building
 
-- Completar la SEPolicy fuente y resolver el alcance AVB/OTA de release,
-  incluido `pvmfw`, claves y rollback.
-- Validar los requisitos de TWRP para vbmeta, particiones lógicas y selección
-  de slot. El plan está en [FIRST-FLASH-PLAN](docs/FIRST-FLASH-PLAN.md).
-- Completar el ensayo de restauración EDL y confirmar los prerequisitos de la
-  ruta elegida antes de cualquier escritura.
-- Arrancar y validar la ROM en el dispositivo con logs fechados.
+1. Sync LineageOS (`lineage-23.2`) with `nx733j.xml` from `nx733j_lineage_patches` in `.repo/local_manifests/`.
+2. Populate large binary prebuilt APKs (`*.apk`, `matcher_tah.leveldb`) under `prebuilt/`, plus provide private inputs required by `BoardConfigBringup.mk` (`NX733J_PROVIDER_DIR`, `NX733J_AVB_KEYS_DIR`, `NX733J_PRESERVED_MK`).
+3. Apply platform patches via `apply-patches.sh`.
+4. Build:
+   ```bash
+   source build/envsetup.sh
+   breakfast nx733j
+   m bacon
+   ```
+5. Pack `super.img` (preserving stock slot B) and flash via EDL (`9008`).
 
-El fastboot OEM está capado según la experiencia del usuario; el plan actual
-considera EDL 9008 + TWRP. No se debe inferir seguridad de instalación a partir
-de un build exitoso.
+## Acknowledgements / Base
 
-## Documentación de referencia
-
-- [Auditoría de arranque stock](docs/BOOT-AUDIT.md),
-  [composición de imágenes](docs/BOOT-BUILD-COMPOSITION.md) y
-  [layout del vendor ramdisk](docs/VENDOR-RAMDISK-LAYOUT.md).
-- [Selección de dependencias](docs/BOOT-DEPENDENCY-SELECTION.md),
-  [auditoría ELF](docs/ELF-AUDIT.md),
-  [contrato de kernel](docs/KERNEL-PROVIDER.md) y
-  [perfil preservado](docs/BUILD-PROFILE.md).
-- [Alcance AVB de pvmfw](docs/PVMFW-AVB-SCOPE.md),
-  [claves AVB de desarrollo](docs/AVB-DEV-KEYS.md) y
-  [plan de primer flasheo](docs/FIRST-FLASH-PLAN.md).
-
-Los documentos fechados antes del 2026-09-30 describen auditorías o decisiones
-de su fecha; consulta el estado vigente enlazado arriba antes de usar sus
-pendientes históricos como instrucciones actuales.
-
-## Repositorios
-
-- ROM: [DrakiSama/android_device_nubia_nx733j](https://github.com/DrakiSama/android_device_nubia_nx733j)
-- TWRP y OrangeFox son proyectos separados; sus árboles no se mezclan con este.
-- El repositorio contiene fuentes, herramientas y metadatos, no dumps stock ni
-  claves privadas.
+- Initial offline device bring-up structure, partition/boot/ELF/CRC audits (`docs/`, `tools/`), and `BoardConfigBringup.mk` adapter were based on [`DrakiSama/android_device_nubia_nx733j`](https://github.com/DrakiSama/android_device_nubia_nx733j).
