@@ -1,0 +1,2 @@
+vendorconfig                                u:object_r:vendorconfig_service:s0
+activityevent                               u:object_r:activityevent_service:s0

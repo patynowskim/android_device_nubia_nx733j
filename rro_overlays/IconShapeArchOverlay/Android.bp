@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "IconShapeArchOverlay",
+    product_specific: true,
+}

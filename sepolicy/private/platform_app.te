@@ -1,0 +1,3 @@
+allow platform_app vendorconfig_service:service_manager find;
+allow platform_app activityevent_service:service_manager find;
+allow platform_app secure_element_service:service_manager find;

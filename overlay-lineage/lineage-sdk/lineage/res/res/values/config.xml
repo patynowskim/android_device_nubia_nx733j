@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Device specific key handlers (run inside system_server). -->
+    <string-array name="config_deviceKeyHandlerLibs" translatable="false">
+        <item>/system_ext/priv-app/LineageParts/LineageParts.apk</item>
+        <item>/system_ext/priv-app/NubiaParts/NubiaParts.apk</item>
+    </string-array>
+
+    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
+        <item>org.lineageos.lineageparts.gestures.KeyHandler</item>
+        <item>com.nubia.nx733j.parts.KeyHandler</item>
+    </string-array>
+
+    <!-- Hardware keys: Camera (32) + Volume rocker (64) = 96 -->
+    <integer name="config_deviceHardwareKeys">96</integer>
+    <integer name="config_deviceHardwareWakeKeys">96</integer>
+
+    <!-- RGB notification + RGB battery + pulsating + battery LED (1 + 2 + 8 + 64 = 75). -->
+    <integer name="config_deviceLightCapabilities">75</integer>
+</resources>

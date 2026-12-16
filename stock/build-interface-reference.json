@@ -1,0 +1,44 @@
+{
+  "build/make": {
+    "commit": "ab5acb1281035ebc9b0f190baf22ef3ea896106e",
+    "relevant_files_clean": true,
+    "files": {
+      "core/Makefile": "d738fd89644b25a1a30719e73705a27427c8c8cc0cbf1b174ce91952b320efdf",
+      "core/board_config.mk": "1b66461997b2bdd42917a5f32092c4b3131b25f4d71cbba3f713f42c824c2bfb"
+    }
+  },
+  "vendor/lineage": {
+    "commit": "87f03bdeafbf22dc35130c61ae2ff97f2041b90f",
+    "relevant_files_clean": true,
+    "files": {
+      "build/tasks/kernel.mk": "be3afa4040da869336e4a61512d43e951ae1254458c803369138d4d3feba0381"
+    }
+  },
+  "external/avb": {
+    "commit": "6ee41dc37ea996a250f5c70d0ea16abb9f169975",
+    "relevant_files_clean": true,
+    "files": {
+      "avbtool.py": "2f8dfbf118e37566d8e3cf54fa252614955b7acc12c233a6b232068a3fae8f9f"
+    }
+  },
+  "system/tools/mkbootimg": {
+    "commit": "68697756a3ad6a2f123534b21ad55b9d4a97f0b5",
+    "working_tree_state": "not_queried; exact inspected file hash recorded",
+    "files": {
+      "mkbootimg.py": "021f2d960b2d3158a9df2ff6255f1140cebb09bc09f4886373438f2919559cd9"
+    }
+  },
+  "system/core": {
+    "commit": "bcb8623207cf6e7a51876a891d8b7ad3d04fd8c2",
+    "working_tree_state": "exact inspected file hashes recorded; source commit also used in ramdisk load audit",
+    "files": {
+      "init/first_stage_mount.cpp": "e3b56971771e9f50dff1b01f52cf1433574945ed4e00847060325e4c0b3328a3",
+      "fs_mgr/fs_mgr.cpp": "494f4a6963543fb837a2a7902532a929a14cdc7ac8d9a9cc8612129b0f042a12",
+      "init/init.cpp": "8fc39a08452ecfd8df09c3c27e91fb02245304202b94d33aa034d965eb15a416",
+      "init/parser.cpp": "ee3b904aaafdb9a5be829b0506c8c42e4605429b42efcc0c383320051c5e128d",
+      "rootdir/init.rc": "6c75c2c35dc558f523e57b39b4dfefebd9d8c7aa137871caf83846205eae592b",
+      "init/builtins.cpp": "32f88a0b19b8829da018739a2d44b1677d8f89a870092a06233e66816df376d0",
+      "init/property_service.cpp": "1c47a448f11ac479fd162abef8047c6fab45e9a24909f135d9b8962d2c575299"
+    }
+  }
+}

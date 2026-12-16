@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "FontGoogleSansOverlay",
+    product_specific: true,
+}

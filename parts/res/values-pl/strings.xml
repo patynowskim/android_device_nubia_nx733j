@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suwak boczny i przycisk aparatu</string>
+    <string name="qs_charge_separation">Separacja ładowania</string>
+    <string name="qs_turbo_charge">Ładowanie turbo</string>
+    <string name="qs_refresh_rate">Odświeżanie</string>
+    <string name="qs_hbm">Tryb słoneczny (HBM)</string>
+    <string name="qs_gamut">Gamut kolorów</string>
+    <string name="qs_gamut_standard">Standardowy</string>
+    <string name="qs_gamut_vivid">Żywy</string>
+    <string name="qs_on">Wł.</string>
+    <string name="qs_off">Wył.</string>
+
+    <string name="nubia_slider_category">Suwak boczny</string>
+    <string name="nubia_camera_btn_category">Przycisk aparatu</string>
+    <string name="nubia_behavior_category">Zachowanie i haptyka</string>
+    <string name="nubia_audio_haptics_category">Dźwięk głośników i moc wibracji</string>
+
+    <string name="speaker_eq_title">Korektor głośników (DSP)</string>
+    <string-array name="speaker_eq_entries">
+        <item>Wyłączony (oryginalny)</item>
+        <item>Pixel Rich (zrównoważony — domyślny)</item>
+        <item>Głęboki bas</item>
+        <item>Czysty wokal i filmy</item>
+    </string-array>
+
+    <string name="vibrator_gain_title">Wzmocnienie silnika wibracji</string>
+    <string-array name="vibrator_gain_entries">
+        <item>Oryginalna (100%)</item>
+        <item>Mocna (144%)</item>
+        <item>Bardzo mocna (166% — domyślna)</item>
+        <item>Maksymalna (191%)</item>
+    </string-array>
+
+    <string name="slide_on_title">Suwak boczny: pozycja WŁ.</string>
+    <string name="slide_off_title">Suwak boczny: pozycja WYŁ.</string>
+    <string name="cam_half_title">Przycisk aparatu: wciśnięcie do połowy</string>
+    <string name="cam_full_title">Przycisk aparatu: pełne wciśnięcie</string>
+    <string name="cam_double_title">Przycisk aparatu: podwójne pełne wciśnięcie</string>
+
+    <string name="cam_half_delay_title">Opóźnienie przytrzymania do połowy</string>
+    <string name="cam_passthrough_title">Zachowaj migawkę i ostrość w Aparacie</string>
+    <string name="cam_passthrough_summary">Użyj dwustopniowej ostrości i spustu migawki, gdy otwarty jest aparat</string>
+    <string name="cam_screen_off_title">Działaj przy wyłączonym ekranie</string>
+    <string name="cam_screen_off_summary">Pozwalaj na własne akcje przycisku aparatu przy zgaszonym ekranie</string>
+    <string name="btn_haptic_title">Wibracja haptyczna</string>
+    <string name="btn_haptic_summary">Krótka wibracja po przełączeniu suwaka lub użyciu akcji przycisku</string>
+
+    <string name="launch_app_prefix">Uruchom: %s</string>
+    <string name="pick_app_title">Wybierz aplikację</string>
+
+    <string-array name="cam_half_delay_entries">
+        <item>Krótkie (200 ms)</item>
+        <item>Domyślne (350 ms)</item>
+        <item>Długie (500 ms)</item>
+    </string-array>
+
+    <string-array name="action_labels">
+        <item>Domyślna (brak akcji)</item>
+        <item>Dźwięk: Dzwonek</item>
+        <item>Dźwięk: Wibracje</item>
+        <item>Dźwięk: Wyciszenie</item>
+        <item>Przełącz tryb dźwięku (Dzwonek / Wibracje / Cisza)</item>
+        <item>Nie przeszkadzać: wł.</item>
+        <item>Nie przeszkadzać: wył.</item>
+        <item>Przełącz Nie przeszkadzać</item>
+        <item>Przełącz latarkę</item>
+        <item>Zrób zrzut ekranu</item>
+        <item>Multimedia: Odtwarzaj / Pauza</item>
+        <item>Multimedia: Następny utwór</item>
+        <item>Multimedia: Poprzedni utwór</item>
+        <item>Przełącz autoobracanie</item>
+        <item>Przełącz Always-On Display</item>
+        <item>Przełącz ciemny motyw</item>
+        <item>Tryb słoneczny (HBM): wł.</item>
+        <item>Tryb słoneczny (HBM): wył.</item>
+        <item>Przełącz tryb słoneczny (HBM)</item>
+        <item>Przełącz gamut kolorów (Standardowy / Żywy)</item>
+        <item>Separacja ładowania: wł.</item>
+        <item>Separacja ładowania: wył.</item>
+        <item>Przełącz separację ładowania</item>
+        <item>Przełącz ładowanie turbo</item>
+        <item>Przełącz odświeżanie (60–144 Hz)</item>
+        <item>Uruchom Aparat</item>
+        <item>Uruchom Game Space</item>
+        <item>Pokaż menu zasilania</item>
+        <item>Rozwiń Szybkie ustawienia</item>
+        <item>Włącz / wyłącz ekran</item>
+        <item>Uruchom aplikację…</item>
+    </string-array>
+</resources>

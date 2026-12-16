@@ -1,0 +1,2 @@
+allow radio vendorconfig_service:service_manager find;
+allow radio activityevent_service:service_manager find;

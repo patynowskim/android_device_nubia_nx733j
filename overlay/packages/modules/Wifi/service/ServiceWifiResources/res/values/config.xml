@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WCN7861 supports STA+STA concurrency (stock turned it off with wifi_feature_dual_wifi_enabled=false). -->
+<resources>
+    <bool translatable="false" name="config_wifiMultiStaLocalOnlyConcurrencyEnabled">true</bool>
+    <bool translatable="false" name="config_wifiMultiStaRestrictedConcurrencyEnabled">true</bool>
+    <bool translatable="false" name="config_wifiMultiStaMultiInternetConcurrencyEnabled">true</bool>
+    <!-- WCN7861: the driver exposes 6 GHz channels, the stock overlay never enabled them. -->
+    <bool translatable="false" name="config_wifi6ghzSupport">true</bool>
+    <bool translatable="false" name="config_wifiSoftap6ghzSupported">true</bool>
+    <bool translatable="false" name="config_wifi_softap_acs_supported">true</bool>
+    <!-- Hotspot: 6 GHz needs WPA3-SAE (+H2E); the stock overlay left all of this off. -->
+    <bool translatable="false" name="config_wifi_softap_sae_supported">true</bool>
+    <bool translatable="false" name="config_wifiSaeH2eSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapIeee80211axSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapOweSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapOweTransitionSupported">true</bool>
+</resources>

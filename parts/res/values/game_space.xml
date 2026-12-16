@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="game_space_icon_bg">#FFC62828</color>
+    <string name="game_space_label">Game Space</string>
+</resources>

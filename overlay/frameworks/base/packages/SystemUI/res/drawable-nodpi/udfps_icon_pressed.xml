@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illumination dot. Stock's FingerprintSensorUi_ZTE draws a white disc of ~214 px for this
+     panel (ImageView 257 px x circle r=10/12 of the 24dp viewport), while the sensor rect
+     handed to this drawable is only 2 x 94 = 188 px. Grow it by 13 px on every side. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:left="-13px"
+        android:top="-13px"
+        android:right="-13px"
+        android:bottom="-13px">
+        <shape android:shape="oval">
+            <solid android:color="#ffffffff" />
+        </shape>
+    </item>
+</layer-list>

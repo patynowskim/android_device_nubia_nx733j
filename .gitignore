@@ -1,0 +1,11 @@
+# Ignore large binary APKs and Now Playing DB (>50 MB) that exceed GitHub's 100 MB limit;
+# XML allowlists, configs, jars (<2 MB), overlays, and audio/bootanimation assets stay tracked.
+prebuilt/**/*.apk
+prebuilt/**/*.leveldb
+*.apk
+*.leveldb
+*.img
+out/
+__pycache__/
+*.pyc
+.DS_Store

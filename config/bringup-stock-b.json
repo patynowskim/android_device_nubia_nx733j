@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "name": "stock-b-build-only",
+  "device": "NX733J",
+  "status": "DESIGN_NOT_ACTIVATED",
+  "decision_kind": "engineering choice, not a stock property",
+  "reference_firmware_slot": "b",
+  "destination_slot": null,
+  "ota_enabled": false,
+  "flash_ready": false,
+  "kernel_provider": "stock_prebuilt_replaceable",
+  "partitions": {
+    "system": {
+      "action": "rebuild",
+      "filesystem": "erofs",
+      "avb": "new_hashtree_descriptor"
+    },
+    "system_ext": {
+      "action": "rebuild",
+      "filesystem": "erofs",
+      "avb": "new_hashtree_descriptor"
+    },
+    "product": {
+      "action": "rebuild",
+      "filesystem": "erofs",
+      "avb": "new_hashtree_descriptor"
+    },
+    "vendor": {
+      "action": "preserve_stock_b_prebuilt",
+      "filesystem": "erofs",
+      "avb": "retain_matching_stock_hashtree_descriptor",
+      "private_full_image_required": true,
+      "bytes": 1940062208,
+      "sha256": "814b34867437436dd2b55204ff8652f6c11dcf231fc7836d8e77df229569bff4",
+      "descriptor_sha256": "eda12369b11ca33ca37949fdd13ccd377f74a84e8604010d04f9cc0098f894fa",
+      "identity_evidence": "stock/preserved-images-audit.json"
+    },
+    "odm": {
+      "action": "preserve_stock_b_prebuilt",
+      "filesystem": "erofs",
+      "avb": "retain_matching_stock_hashtree_descriptor",
+      "private_full_image_required": true,
+      "bytes": 892928,
+      "sha256": "a26ba138b6605a6a7a5762b1b400a48cc03a949e23db066e8db1b9f336772206",
+      "descriptor_sha256": "8818db9b3651ac53810c2a1296c63e3980e4325a006fa060278a946f78b40172",
+      "identity_evidence": "stock/preserved-images-audit.json"
+    },
+    "vendor_dlkm": {
+      "action": "preserve_stock_b_prebuilt",
+      "filesystem": "erofs",
+      "avb": "retain_matching_stock_hashtree_descriptor",
+      "private_full_image_required": true,
+      "bytes": 33574912,
+      "sha256": "12e553d4d1d0a97a95ba7fabee53f4df530fe684eca9d5eebfd1711bf294d668",
+      "descriptor_sha256": "fc70e1d150502d56cd91a8e85b1a3049ab817c5bf123497d4e2b3a691d7890cd",
+      "identity_evidence": "stock/preserved-images-audit.json"
+    },
+    "system_dlkm": {
+      "action": "preserve_stock_b_prebuilt",
+      "filesystem": "erofs",
+      "avb": "retain_matching_stock_hashtree_descriptor",
+      "private_full_image_required": true,
+      "bytes": 7577600,
+      "sha256": "7464f32315130ebbd5d72580bb4ce523f6a4fb25856f8b3b415d8c5e1b267fe6",
+      "descriptor_sha256": "683bea22cdefcbe8679a3e35ae32f98bd52102d2fab116ea071bf3cdfd9eabe5",
+      "identity_evidence": "stock/preserved-images-audit.json"
+    },
+    "boot": {
+      "action": "rebuild",
+      "header_version": 4,
+      "avb": "new_metadata_required",
+      "kernel": "verified_stock_Image"
+    },
+    "init_boot": {
+      "action": "rebuild",
+      "header_version": 4,
+      "avb": "new_metadata_required",
+      "init": "built_from_ROM_sources"
+    },
+    "vendor_boot": {
+      "action": "rebuild",
+      "header_version": 4,
+      "avb": "new_metadata_required",
+      "dtb": "intact_stock_payload"
+    },
+    "recovery": {
+      "action": "rebuild",
+      "header_version": 4,
+      "avb": "new_metadata_required",
+      "kernel_in_image": false
+    },
+    "dtbo": {
+      "action": "repackage_stock_envelope",
+      "input_bytes": 18874368,
+      "partition_bytes": 25165824,
+      "avb": "new_descriptor_from_unchanged_payload"
+    },
+    "pvmfw": {
+      "action": "preserve_stock_b_firmware",
+      "partition_bytes": 1048576,
+      "sha256": "b4d3651a1a3c06f3249d429e2276c51025c735553d6bdbd70bfb618dc1f908c2",
+      "avb": "preserve_only_matching_pvmfw_hash_descriptor",
+      "requires_destination_identity_check": true
+    },
+    "vbmeta": {
+      "action": "rebuild_metadata",
+      "avb": "sign_with_explicit_product_keys"
+    },
+    "vbmeta_system": {
+      "action": "rebuild_metadata",
+      "avb": "sign_with_explicit_product_keys"
+    }
+  },
+  "signing": {
+    "enabled_required": true,
+    "root_key": null,
+    "boot_key": null,
+    "recovery_key": null,
+    "vbmeta_system_key": null,
+    "rollback_policy": null,
+    "bootloader_acceptance": "UNKNOWN"
+  },
+  "activation_requirements": [
+    "Supply validated private image paths to a reviewed build adapter; image identities are recorded",
+    "Resolve minimal vendor dependencies in rebuilt system_ext/product",
+    "Resolve VINTF compatibility and source SELinux policy",
+    "Specify keys and rollback policy without OEM/test-key defaults",
+    "Specify fstab error/format policy and ramdisk contents",
+    "Implement and review build adapter; keep mandatory BoardConfigBringup guard until then"
+  ],
+  "installation_requirements": [
+    "Explicit destination slot and firmware identities",
+    "Validated recovery method",
+    "Bootloader key and rollback acceptance evidence",
+    "Separate OTA design before any slot-switching package"
+  ]
+}

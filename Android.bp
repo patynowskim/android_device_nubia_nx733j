@@ -1,0 +1,860 @@
+soong_namespace {}
+
+// ZTE under-display fingerprint sensor UI. Stock priv-app that turns the panel
+// HBM on (/proc/driver/lcd_hbm) on a touch-panel "area meet" event so the
+// Goodix optical sensor is illuminated. Without it the HAL never receives an
+// image and enrollment never progresses. The stock vendor sepolicy already
+// allows system_app -> proc_ztelcd_set. The APK uses sharedUserId
+// android.uid.system, so it is re-signed with the platform key.
+android_app_import {
+    name: "FingerprintSensorUi_ZTE",
+    owner: "zte",
+    apk: "prebuilt/FingerprintSensorUi_ZTE/FingerprintSensorUi_ZTE.apk",
+    certificate: "platform",
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// ZTE camera transfer AIDL client library (used by NubiaCamera via <uses-library>).
+dex_import {
+    name: "vendor.zte.hardware.camera.transferclient",
+    owner: "zte",
+    jars: ["prebuilt/NubiaCamera/vendor.zte.hardware.camera.transferclient.jar"],
+    system_ext_specific: true,
+}
+
+// Nubia's stock camera (ZTE/Nubia, ArcSoft algorithms; 108 native libs, stored uncompressed).
+// Uses vendor.zte.hardware.camera.transferclient and talks to the stock vendor camera HAL
+// (vendor.zte.hardware.camera.transfer.ITransfer) which requires platform_app domain
+// (vendor_sepolicy.cil: hal_camera_transfer_client -> platform_app). Kept preprocessed with the
+// stock ZTE signature, which vendor/etc/selinux/vendor_mac_permissions.xml maps to seinfo=platform.
+// Privileged, like in stock, with the stock privapp allowlist (see prebuilt/NubiaCamera/) and all
+// runtime permissions granted by default (default-permissions-nubiacamera.xml, see device.mk).
+android_app_import {
+    name: "NubiaCamera",
+    overrides: ["Aperture"],
+    owner: "zte",
+    apk: "prebuilt/NubiaCamera/NubiaCamera.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Stock ZTE/Nubia audio apps (DTS:X Ultra and ZSound). Self-contained, no sharedUserId; signed by ZTE and
+// kept as-is (preprocessed) so the stock vendor sepolicy seinfo mapping still applies.
+android_app_import {
+    name: "DtsUltraMagic",
+    overrides: ["AudioFX"],
+    owner: "zte",
+    apk: "prebuilt/DtsUltraMagic/DtsUltraMagic.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ZSound",
+    owner: "zte",
+    apk: "prebuilt/ZSound/ZSound.apk",
+    certificate: "platform",  // sharedUserId=android.uid.system -> must be platform-signed
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Stock ZTE/Nubia apps ported as-is (signed by ZTE, preprocessed; see prebuilt/ZtePorts for the privapp allowlist).
+android_app_import {
+    name: "ChargeSeparation",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/ChargeSeparation/ChargeSeparation.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GestureZte",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GestureZte/GestureZte.apk",
+    certificate: "platform",  // sharedUserId=android.uid.system -> must be platform-signed
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "KeyMapCenter",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/KeyMapCenter/KeyMapCenter.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameSpace",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameSpace/GameSpace.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GamePi",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GamePi/GamePi.apk",
+    certificate: "platform",  // sharedUserId=android.uid.system -> must be platform-signed
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "PowerSaveModeZte",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/PowerSaveModeZte/PowerSaveModeZte.apk",
+    certificate: "platform",  // sharedUserId=android.uid.system -> must be platform-signed
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ThermalBridge",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/ThermalBridge/ThermalBridge.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameAssist",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameAssist/GameAssist.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameFloatWindow",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameFloatWindow/GameFloatWindow.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameAIAsst",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameAIAsst/GameAIAsst.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameCardAssist",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameCardAssist/GameCardAssist.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GameHelperLine",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GameHelperLine/GameHelperLine.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "GamePluginTrigger",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/GamePluginTrigger/GamePluginTrigger.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ThermalAction",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/ThermalAction/ThermalAction.apk",
+    certificate: "platform",  // sharedUserId=android.uid.system -> must be platform-signed
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+
+// ZTE/Nubia framework classes (com.zte.*, com.redmagic.*, ...) extracted from the stock
+// framework.jar and converted with dex2jar; the ported stock apps expect them on the boot
+// classpath. Classes that LOS already provides (com.zte.feature.*) are excluded.
+java_import {
+    name: "zte-framework-ext-classes",
+    jars: ["prebuilt/zte-framework-ext.jar"],
+    sdk_version: "none",
+}
+
+// java_import installs the raw class jar; a java_library wrapper installs the dexed jar
+// (classes.dex), which is what the boot classpath needs.
+java_library {
+    name: "zte-framework-ext",
+    static_libs: ["zte-framework-ext-classes"],
+    installable: true,
+    compile_dex: true,
+    sdk_version: "none",
+    system_modules: "none",
+}
+
+// --- batch 2 of stock ZTE/Nubia ports ---
+android_app_import {
+    name: "NubiaGameLab",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaGameLab/NubiaGameLab.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NubiaGameNotes",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaGameNotes/NubiaGameNotes.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NubiaGamepad",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaGamepad/NubiaGamepad.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NubiaGameHelperModule",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaGameHelperModule/NubiaGameHelperModule.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NBHighLights",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NBHighLights/NBHighLights.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "EMode",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/EMode/EMode.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "SplitScreenGroup",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/SplitScreenGroup/SplitScreenGroup.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NubiaProjectionScreen",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaProjectionScreen/NubiaProjectionScreen.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+
+// Native runtime used by the ported GameAssist (stock /system/lib64/libnubia_runtime.so).
+cc_prebuilt_library_shared {
+    name: "libnubia_runtime",
+    owner: "zte",
+    srcs: ["prebuilt/lib/arm64/libnubia_runtime.so"],
+    compile_multilib: "64",
+    system_ext_specific: true,
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+}
+
+// --- batch 3 stock ports (platform-signed like the stock ZTE system apps) ---
+android_app_import {
+    name: "ZteScreenshot",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/ZteScreenshot/ZteScreenshot.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "VirtualGameHandle",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/VirtualGameHandle/VirtualGameHandle.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ZteLiveWallpaper",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/ZteLiveWallpaper/ZteLiveWallpaper.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "NubiaPhotoEditor",
+    owner: "zte",
+    apk: "prebuilt/ZtePorts/NubiaPhotoEditor/NubiaPhotoEditor.apk",
+    certificate: "platform",
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+
+// --- Pixel-style Google apps taken from the stock image (Google-signed) ---
+android_app_import {
+    name: "GboardGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/GboardGoogle/GboardGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["LatinIME"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "PhotosGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/PhotosGoogle/PhotosGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["Gallery2", "Glimpse"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "DialerGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/DialerGoogle/DialerGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["Dialer"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "MessagesGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/MessagesGoogle/MessagesGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["messaging"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ContactsGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/ContactsGoogle/ContactsGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["Contacts"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "CalendarGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/CalendarGoogle/CalendarGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["Etar"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "CalculatorGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/CalculatorGoogle/CalculatorGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["ExactCalculator"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "AndroidSystemIntelligence",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/AndroidSystemIntelligence/AndroidSystemIntelligence.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "PrivateComputeServices",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/PrivateComputeServices/PrivateComputeServices.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Turbo",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/Turbo/Turbo.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "PersonalSafety",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/PersonalSafety/PersonalSafety.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Gemini",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/Gemini/Gemini.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+
+// Chrome (replaces the LOS browser). Chrome is a Trichrome app: it needs the static library below.
+android_app_import {
+    name: "TrichromeLibrary64",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/TrichromeLibrary64/TrichromeLibrary64.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ChromeGoogle",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/ChromeGoogle/ChromeGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["Jelly"],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// IR Remote (gooduselabs/ir-remote, MIT, built from source as a release with the UI translated to
+// English, voice removed, Material You on by default). Re-signed with the platform key.
+android_app_import {
+    name: "IrRemote",
+    owner: "gooduselabs",
+    apk: "prebuilt/IrRemote/IrRemote.apk",
+    certificate: "platform",
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// --- Official Pixel Experience (BP4A) lockscreen clocks, launcher, wallpaper & weather stack ---
+// Clock plugins are re-signed with the platform certificate so SystemUI grants signature PLUGIN permission.
+android_app_import {
+    name: "SystemUIClocks-BigNum",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-BigNum/SystemUIClocks-BigNum.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-Calligraphy",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-Calligraphy/SystemUIClocks-Calligraphy.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-Growth",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-Growth/SystemUIClocks-Growth.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-Inflate",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-Inflate/SystemUIClocks-Inflate.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-Metro",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-Metro/SystemUIClocks-Metro.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-NumOverlap",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-NumOverlap/SystemUIClocks-NumOverlap.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SystemUIClocks-Weather",
+    owner: "google",
+    apk: "prebuilt/PixelClocks/SystemUIClocks-Weather/SystemUIClocks-Weather.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "NexusLauncherRelease",
+    owner: "google",
+    apk: "prebuilt/PixelApps/NexusLauncherRelease/NexusLauncherRelease.apk",
+    preprocessed: true,
+    system_ext_specific: true,
+    privileged: true,
+    overrides: ["Launcher3", "Launcher3QuickStep", "Trebuchet", "QuickSearchBox"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "WallpaperPickerGoogleRelease",
+    owner: "google",
+    apk: "prebuilt/PixelApps/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk",
+    preprocessed: true,
+    system_ext_specific: true,
+    privileged: true,
+    overrides: ["ThemePicker", "WallpaperPicker", "WallpaperPicker2", "WallpaperCropper"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "MagicPortraitWallpapers",
+    owner: "google",
+    apk: "prebuilt/PixelApps/MagicPortraitWallpapers/MagicPortraitWallpapers.apk",
+    preprocessed: true,
+    system_ext_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "PixelThemesStub2025_and_newer",
+    owner: "google",
+    apk: "prebuilt/PixelApps/PixelThemesStub2025_and_newer/PixelThemesStub2025_and_newer.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["ThemesStub"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "PixelWallpapers2025",
+    owner: "google",
+    apk: "prebuilt/PixelApps/PixelWallpapers2025/PixelWallpapers2025.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "PixelLiveWallpaperPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/PixelLiveWallpaperPrebuilt/PixelLiveWallpaperPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "WallpaperEffect",
+    owner: "google",
+    apk: "prebuilt/PixelApps/WallpaperEffect/WallpaperEffect.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "WallpaperAIPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/WallpaperAIPrebuilt/WallpaperAIPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "WallpaperEmojiPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/WallpaperEmojiPrebuilt/WallpaperEmojiPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "WeatherPixelPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/WeatherPixelPrebuilt/WeatherPixelPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "PrebuiltDeskClockGoogle",
+    owner: "google",
+    apk: "prebuilt/PixelApps/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["DeskClock"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SoundPickerPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/SoundPickerPrebuilt/SoundPickerPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    overrides: ["SoundPicker"],
+    dex_preopt: { enabled: false },
+}
+
+dex_import {
+    name: "com.android.hotwordenrollment.common.util",
+    owner: "google",
+    jars: ["prebuilt/GoogleApps/hotword/com.android.hotwordenrollment.common.util.jar"],
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "HotwordEnrollmentXGoogleHEXAGON_WIDEBAND",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "HotwordEnrollmentYGoogleHEXAGON_WIDEBAND",
+    owner: "google",
+    apk: "prebuilt/GoogleApps/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "NowPlayingPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/NowPlayingPrebuilt/NowPlayingPrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "SettingsIntelligenceGooglePrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk",
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["SettingsIntelligence"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "RecorderPrebuilt",
+    owner: "google",
+    apk: "prebuilt/PixelApps/RecorderPrebuilt/RecorderPrebuilt.apk",
+    preprocessed: true,
+    presigned: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["Recorder"],
+    dex_preopt: { enabled: false },
+}
+
+android_app_import {
+    name: "FilesGoogle",
+    owner: "google",
+    apk: "prebuilt/PixelApps/FilesGoogle/FilesGoogle.apk",
+    preprocessed: true,
+    presigned: true,
+    product_specific: true,
+    privileged: true,
+    dex_preopt: { enabled: false },
+}
+
+prebuilt_etc {
+    name: "nx733j-cleanups.rc",
+    src: "rc/nx733j-cleanups.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pixel-style default apps: the Google apps imported from the stock image replace the LOS ones. -->
+<resources>
+    <string name="config_defaultDialer" translatable="false">com.google.android.dialer</string>
+    <string name="config_defaultSms" translatable="false">com.google.android.apps.messaging</string>
+    <string name="config_systemContacts" translatable="false">com.google.android.contacts</string>
+    <string name="config_systemGallery" translatable="false">com.google.android.apps.photos</string>
+    <string name="config_defaultBrowser" translatable="false">com.android.chrome</string>
+
+    <!-- Display: the panel supports 60/90/120/144 Hz; "Smooth display" defaults to 120 Hz
+         (battery-friendly, same as the stock automode), apps/games can still request 144 Hz. -->
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Display color modes: Natural, Boosted, Saturated, Adaptive (Settings -> Display -> Colors). -->
+    <integer-array name="config_availableColorModes">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
+
+    <!-- Stronger default haptics and higher low/medium scaling for the LRA motor. -->
+    <integer name="config_defaultAlarmVibrationIntensity">3</integer>
+    <integer name="config_defaultHapticFeedbackIntensity">3</integer>
+    <integer name="config_defaultMediaVibrationIntensity">3</integer>
+    <integer name="config_defaultNotificationVibrationIntensity">3</integer>
+    <integer name="config_defaultRingVibrationIntensity">3</integer>
+    <integer name="config_defaultKeyboardVibrationIntensity">3</integer>
+    <bool name="config_keyboardVibrationSettingsSupported">true</bool>
+    <bool name="config_ringtoneVibrationSettingsSupported">true</bool>
+    <string-array name="config_vibrationIntensityScaleFactors" translatable="false">
+        <item>0.70</item>
+        <item>0.88</item>
+        <item>1.0</item>
+    </string-array>
+    <item name="config_hapticChannelMaxVibrationAmplitude" format="float" type="dimen">0.85</item>
+    <!-- Tailored to aw8692x RAM indices (10-15ms idx3, 20-25ms idx2, 35-50ms idx1) so patterns
+         stay crisp and ~8 dB stronger instead of hitting weak >60ms idx4 loop mode. -->
+    <integer-array name="config_longPressVibePattern">
+        <item>0</item>
+        <item>22</item>
+    </integer-array>
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>0</item>
+        <item>20</item>
+    </integer-array>
+    <integer-array name="config_doubleClickVibePattern">
+        <item>0</item>
+        <item>20</item>
+        <item>45</item>
+        <item>20</item>
+    </integer-array>
+    <integer-array name="config_clockTickVibePattern">
+        <item>0</item>
+        <item>12</item>
+    </integer-array>
+    <integer-array name="config_defaultNotificationVibePattern">
+        <item>0</item>
+        <item>40</item>
+        <item>50</item>
+        <item>40</item>
+        <item>140</item>
+        <item>40</item>
+        <item>50</item>
+        <item>40</item>
+    </integer-array>
+    <integer-array name="config_notificationFallbackVibePattern">
+        <item>0</item>
+        <item>25</item>
+        <item>45</item>
+        <item>35</item>
+    </integer-array>
+
+    <!-- USB-C DisplayPort (card0-DP-1): allow the desktop experience on an external display. -->
+    <bool name="config_isDesktopModeSupported">true</bool>
+
+    <!-- Ambient display (always-on) and screen-off UDFPS, matching stock Doze component and brightness. -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">true</bool>
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.06667</item>
+    <bool name="config_screen_off_udfps_enabled">true</bool>
+    <bool name="config_screen_off_udfps_default_on">true</bool>
+
+    <!-- Pixel-style gesture navigation, transparent navbar, and lift-to-check ambient pulse by default. -->
+    <integer name="config_navBarInteractionMode">2</integer>
+    <bool name="config_navBarDefaultTransparent">true</bool>
+    <bool name="config_dozePulsePickup">true</bool>
+
+    <!-- RGB notification/battery LEDs, SIM hot-swap, and OLED burn-in protection. -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+    <bool name="config_hotswapCapable">true</bool>
+    <integer name="config_burnInProtectionMaxRadius">6</integer>
+    <integer name="config_burnInProtectionMinHorizontalOffset">-4</integer>
+    <integer name="config_burnInProtectionMaxHorizontalOffset">4</integer>
+    <integer name="config_burnInProtectionMinVerticalOffset">-4</integer>
+    <integer name="config_burnInProtectionMaxVerticalOffset">4</integer>
+
+    <!-- Touchscreen supports double-tap to wake (/proc/touchscreen/wake_gesture) and to sleep. -->
+    <bool name="config_supportDoubleTapWake">true</bool>
+    <bool name="config_supportDoubleTapSleep">true</bool>
+
+    <!-- Enable long-press power button for flashlight when screen is off (LineageParts Buttons). -->
+    <bool name="config_supportLongPressPowerWhenNonInteractive">true</bool>
+
+    <!-- Pixel default circular icon mask (can be overridden by system icon shape RROs). -->
+    <string name="config_icon_mask" translatable="false">"M50 0A50 50,0,1,1,50 100A50 50,0,1,1,50 0"</string>
+
+    <!-- Pixel Google / ASI / PersonalSafety / Geotz framework bindings. -->
+    <bool name="config_adaptive_sleep_available">true</bool>
+    <bool name="config_defaultRingtonePickerEnabled">false</bool>
+    <bool name="config_volumeHushGestureEnabled">true</bool>
+    <bool name="config_safetyProtectionEnabled">true</bool>
+    <bool name="config_systemCaptionsServiceCallsEnabled">true</bool>
+    <string name="config_clockFontFamily" translatable="false">google-sans-clock</string>
+    <string name="config_bodyFontFamily" translatable="false">google-sans-text</string>
+    <string name="config_headlineFontFamily" translatable="false">google-sans</string>
+    <string name="config_headlineFontFamilyMedium" translatable="false">google-sans-medium</string>
+    <string name="config_defaultAmbientContextConsentComponent" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.ambientcontext.ui.ConsentActivity</string>
+    <string name="config_defaultAmbientContextDetectionService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAmbientContextDetectionService</string>
+    <string name="config_defaultAppPredictionService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService</string>
+    <string name="config_defaultAssistantAccessComponent" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService</string>
+    <string name="config_defaultAttentionService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.attention.service.AiAiAttentionService</string>
+    <string name="config_defaultAugmentedAutofillService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService</string>
+    <string name="config_defaultContentCaptureService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService</string>
+    <string name="config_defaultContentSuggestionsService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentSuggestionsService</string>
+    <string name="config_defaultFieldClassificationService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AutofillFieldClassificationService</string>
+    <string name="config_defaultMusicRecognitionService" translatable="false">com.google.android.googlequicksearchbox/com.google.android.apps.search.soundsearch.service.SoundSearchService</string>
+    <string name="config_defaultOnDeviceSpeechRecognitionService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSpeechRecognitionService</string>
+    <string name="config_defaultSearchUiService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSearchUiService</string>
+    <string name="config_defaultSmartspaceService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService</string>
+    <string name="config_defaultSystemCaptionsManagerService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService</string>
+    <string name="config_defaultTranslationService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiTranslationService</string>
+    <string name="config_defaultWallpaperEffectsGenerationService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.app.wallpapereffects.AiAiWallpaperEffectsGenerationService</string>
+    <string name="config_defaultTextClassifierPackage" translatable="false">com.google.android.as</string>
+    <string name="config_systemAmbientAudioIntelligence" translatable="false">com.google.android.as</string>
+    <string name="config_systemAudioIntelligence" translatable="false">com.google.android.as</string>
+    <string name="config_systemImageEditor" translatable="false">com.google.android.markup/com.google.android.markup.AnnotateActivity</string>
+    <string name="config_systemNotificationIntelligence" translatable="false">com.google.android.as</string>
+    <string name="config_systemTextIntelligence" translatable="false">com.google.android.as</string>
+    <string name="config_systemUiIntelligence" translatable="false">com.google.android.as</string>
+    <string name="config_systemVisualIntelligence" translatable="false">com.google.android.as</string>
+    <string-array name="config_defaultCloudSearchServices" translatable="false">
+        <item>com.android.vending/com.google.android.finsky.cloudsearch.PlayCloudSearchService</item>
+        <item>com.android.chrome/com.google.android.apps.chrome.cloudsearch.ChromeCloudSearchService</item>
+    </string-array>
+    <string name="config_emergency_dialer_package" translatable="false">com.google.android.apps.safetyhub</string>
+    <bool name="config_enableGeolocationTimeZoneDetection">true</bool>
+    <bool name="config_enablePrimaryLocationTimeZoneProvider">true</bool>
+    <bool name="config_enableSecondaryLocationTimeZoneProvider">false</bool>
+    <string name="config_primaryLocationTimeZoneProviderPackageName" translatable="false">com.google.android.gms</string>
+    <string name="config_secondaryLocationTimeZoneProviderPackageName" translatable="false"></string>
+    <bool name="config_allowDisablingAssistDisclosure">true</bool>
+
+    <!-- Pixel Launcher & WallpaperPicker bindings -->
+    <string name="config_recentsComponentName" translatable="false">com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity</string>
+    <string name="config_secondaryHomePackage" translatable="false">com.google.android.apps.nexuslauncher</string>
+    <string name="config_wallpaperCropperPackage" translatable="false">com.google.android.apps.wallpaper</string>
+    <string name="config_systemSettingsIntelligence" translatable="false">com.google.android.settings.intelligence</string>
+
+    <!-- Use circular EllipseOverlapDetector (1,1,1.0,.4,1) matching the round optical sensor,
+         and keep panel refresh rate stable without switching 120->144Hz or drawing SystemUI's
+         duplicate GHBM SurfaceView disc (KeyHandler + PartsApp handle HBM + dim/spot). -->
+    <integer name="config_selected_udfps_touch_detection">2</integer>
+    <bool name="config_ignoreUdfpsVote">true</bool>
+</resources>

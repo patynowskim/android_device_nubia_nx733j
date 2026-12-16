@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Side slider and camera button</string>
+    <string name="qs_charge_separation">Charge separation</string>
+    <string name="qs_turbo_charge">Turbo charge</string>
+    <string name="qs_refresh_rate">Refresh rate</string>
+    <string name="qs_hbm">Outdoor HBM</string>
+    <string name="qs_gamut">Color gamut</string>
+    <string name="qs_gamut_standard">Standard</string>
+    <string name="qs_gamut_vivid">Vivid</string>
+    <string name="qs_on">On</string>
+    <string name="qs_off">Off</string>
+
+    <string name="nubia_slider_category">Side slider</string>
+    <string name="nubia_camera_btn_category">Camera button</string>
+    <string name="nubia_behavior_category">Behavior &amp; feedback</string>
+    <string name="nubia_audio_haptics_category">Audio &amp; haptics tuning</string>
+
+    <string name="speaker_eq_title">Speaker equalizer</string>
+    <string-array name="speaker_eq_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="speaker_eq_entries">
+        <item>Off (stock flat)</item>
+        <item>Pixel Rich (balanced — default)</item>
+        <item>Deep Bass</item>
+        <item>Vocal &amp; Movie Clarity</item>
+    </string-array>
+
+    <string name="vibrator_gain_title">Vibration motor boost</string>
+    <string-array name="vibrator_gain_values" translatable="false">
+        <item>128</item>
+        <item>184</item>
+        <item>212</item>
+        <item>244</item>
+    </string-array>
+    <string-array name="vibrator_gain_entries">
+        <item>Stock (100%)</item>
+        <item>Strong (144%)</item>
+        <item>Extra Strong (166% — default)</item>
+        <item>Maximum (191%)</item>
+    </string-array>
+
+    <string name="slide_on_title">Side slider: switched ON</string>
+    <string name="slide_off_title">Side slider: switched OFF</string>
+    <string name="cam_half_title">Camera button: half press (hold)</string>
+    <string name="cam_full_title">Camera button: full press</string>
+    <string name="cam_double_title">Camera button: double full press</string>
+
+    <string name="cam_half_delay_title">Half-press hold delay</string>
+    <string name="cam_passthrough_title">Keep shutter &amp; focus in Camera</string>
+    <string name="cam_passthrough_summary">Use native two-stage focus and shutter while a camera app is open</string>
+    <string name="cam_screen_off_title">Active when screen is off</string>
+    <string name="cam_screen_off_summary">Allow custom camera button actions while the display is off</string>
+    <string name="btn_haptic_title">Haptic feedback</string>
+    <string name="btn_haptic_summary">Vibrate briefly when switching the slider or pressing the camera button</string>
+
+    <string name="launch_app_prefix">Launch: %s</string>
+    <string name="pick_app_title">Choose application</string>
+
+    <string-array name="cam_half_delay_values" translatable="false">
+        <item>200</item>
+        <item>350</item>
+        <item>500</item>
+    </string-array>
+    <string-array name="cam_half_delay_entries">
+        <item>Short (200 ms)</item>
+        <item>Default (350 ms)</item>
+        <item>Long (500 ms)</item>
+    </string-array>
+
+    <string-array name="action_ids" translatable="false">
+        <item>none</item>
+        <item>ring_normal</item>
+        <item>ring_vibrate</item>
+        <item>ring_silent</item>
+        <item>ring_cycle</item>
+        <item>dnd_on</item>
+        <item>dnd_off</item>
+        <item>dnd_toggle</item>
+        <item>torch</item>
+        <item>screenshot</item>
+        <item>media_play_pause</item>
+        <item>media_next</item>
+        <item>media_prev</item>
+        <item>rotation_toggle</item>
+        <item>aod_toggle</item>
+        <item>dark_toggle</item>
+        <item>hbm_on</item>
+        <item>hbm_off</item>
+        <item>hbm_toggle</item>
+        <item>gamut_toggle</item>
+        <item>charge_sep_on</item>
+        <item>charge_sep_off</item>
+        <item>charge_sep_toggle</item>
+        <item>turbo_toggle</item>
+        <item>refresh_cycle</item>
+        <item>camera</item>
+        <item>game_space</item>
+        <item>power_menu</item>
+        <item>expand_qs</item>
+        <item>screen_toggle</item>
+        <item>app:</item>
+    </string-array>
+
+    <string-array name="action_labels">
+        <item>Default (do nothing)</item>
+        <item>Sound: Ring</item>
+        <item>Sound: Vibrate</item>
+        <item>Sound: Silent</item>
+        <item>Cycle sound mode (Ring / Vibrate / Silent)</item>
+        <item>Do not disturb: on</item>
+        <item>Do not disturb: off</item>
+        <item>Toggle Do not disturb</item>
+        <item>Toggle flashlight</item>
+        <item>Take screenshot</item>
+        <item>Media: Play / Pause</item>
+        <item>Media: Next track</item>
+        <item>Media: Previous track</item>
+        <item>Toggle auto-rotate</item>
+        <item>Toggle Always-On Display</item>
+        <item>Toggle Dark theme</item>
+        <item>Outdoor HBM: on</item>
+        <item>Outdoor HBM: off</item>
+        <item>Toggle Outdoor HBM</item>
+        <item>Toggle Color gamut (Standard / Vivid)</item>
+        <item>Charge separation: on</item>
+        <item>Charge separation: off</item>
+        <item>Toggle Charge separation</item>
+        <item>Toggle Turbo charge</item>
+        <item>Cycle refresh rate (60–144 Hz)</item>
+        <item>Launch Camera</item>
+        <item>Launch Game Space</item>
+        <item>Show power menu</item>
+        <item>Expand Quick Settings</item>
+        <item>Turn screen on / off</item>
+        <item>Launch app…</item>
+    </string-array>
+</resources>

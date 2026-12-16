@@ -1,0 +1,21 @@
+# NX733J slot-A boot-failure diagnostic (TEMP — remove before final build).
+#
+# Purpose: slot A dies in early userspace (init/vold/fs_mgr) before the
+# framework comes up, and the only kernel-log channel (pstore console-ramoops)
+# is bit-rotted beyond use. This service snapshots the kernel ring buffer AND
+# logcat onto the flash-backed `logdump` partition (Lun 4, 512 MiB, survives the
+# crash and power loss), so the failure can be read back via EDL after ABL falls
+# back to slot B.
+#
+# Triggered at early-init (before ueventd); the service waits for ueventd to
+# create /dev/block/by-name/logdump, then snapshots once per second with sync so
+# the most recent snapshot is on flash when the slot-A boot dies.
+on early-init
+    start bootlog_capture
+
+service bootlog_capture /system/bin/sh /system/etc/bootlog.sh
+    user root
+    group root
+    class core
+    disabled
+    oneshot

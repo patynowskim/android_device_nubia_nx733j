@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "IconShapeVesselOverlay",
+    product_specific: true,
+}

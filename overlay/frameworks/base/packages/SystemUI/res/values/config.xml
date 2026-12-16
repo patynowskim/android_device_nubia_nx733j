@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pixel-style Quick Settings defaults including Nubia hardware tiles. -->
+    <string name="quick_settings_tiles_default" translatable="false">
+        internet,bt,flashlight,dnd,dark,rotation,battery,hotspot,nfc,location,alarm,cast,screenrecord,caffeine,custom(com.nubia.nx733j.parts/.ChargeSeparationTileService),custom(com.nubia.nx733j.parts/.TurboChargeTileService),custom(com.nubia.nx733j.parts/.RefreshRateTileService),custom(com.nubia.nx733j.parts/.HighBrightnessTileService),custom(com.nubia.nx733j.parts/.ColorGamutTileService)
+    </string>
+
+    <string name="quick_settings_tiles_new_default" translatable="false">
+        internet,bt,dnd,dark,flashlight,rotation,hotspot,battery,nfc,location,cast,screenrecord,caffeine,custom(com.nubia.nx733j.parts/.ChargeSeparationTileService),custom(com.nubia.nx733j.parts/.TurboChargeTileService),custom(com.nubia.nx733j.parts/.RefreshRateTileService),custom(com.nubia.nx733j.parts/.HighBrightnessTileService),custom(com.nubia.nx733j.parts/.ColorGamutTileService)
+    </string>
+
+    <bool name="doze_display_state_supported">true</bool>
+    <bool name="doze_suspend_display_state_supported">false</bool>
+    <bool name="doze_proximity_check_before_pulse">true</bool>
+    <bool name="doze_single_tap_uses_prox">true</bool>
+
+    <string-array name="config_quickSettingsAutoAdd" translatable="false">
+        <item>accessibility_font_scaling_has_been_changed:font_scaling</item>
+        <item>accessibility_force_invert_color_enabled:dark</item>
+        <item>accessibility_display_inversion_enabled:inversion</item>
+        <item>accessibility_display_daltonizer_enabled:color_correction</item>
+        <item>wind_down_enabled:custom(com.google.android.apps.wellbeing/.autodark.ui.DarkThemeTileService)</item>
+        <item>focus_mode_enabled:custom(com.google.android.apps.wellbeing/.focusmode.ui.FocusModeTileService)</item>
+    </string-array>
+
+    <!-- Official Pixel lockscreen clock plugins and Pixel Launcher / WallpaperPicker package bindings -->
+    <string-array name="config_pluginAllowlist" translatable="false">
+        <item>com.android.systemui</item>
+        <item>com.android.systemui.clocks.bignum</item>
+        <item>com.android.systemui.clocks.calligraphy</item>
+        <item>com.android.systemui.clocks.growth</item>
+        <item>com.android.systemui.clocks.inflate</item>
+        <item>com.android.systemui.clocks.metro</item>
+        <item>com.android.systemui.clocks.numoverlap</item>
+        <item>com.android.systemui.clocks.weather</item>
+    </string-array>
+    <string name="launcher_overlayable_package" translatable="false">com.google.android.apps.nexuslauncher</string>
+    <string name="themepicker_overlayable_package" translatable="false">com.google.android.apps.wallpaper</string>
+    <string name="config_wallpaperPickerPackage" translatable="false">com.google.android.apps.wallpaper</string>
+</resources>

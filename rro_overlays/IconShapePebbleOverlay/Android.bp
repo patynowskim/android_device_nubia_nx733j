@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "IconShapePebbleOverlay",
+    product_specific: true,
+}

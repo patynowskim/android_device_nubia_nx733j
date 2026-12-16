@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feature flags that unlock the Pixel variants of Google app features (Dialer, Photos, Gboard...). -->
+<config>
+    <feature name="com.google.android.feature.GOOGLE_BUILD" />
+    <feature name="com.google.android.feature.EXCHANGE_6_2" />
+    <feature name="com.google.android.feature.GOOGLE_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2017_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2018_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2019_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2019_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2020_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2020_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2021_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2021_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2022_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2022_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2023_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2023_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2024_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2024_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2025_EXPERIENCE" />
+    <feature name="com.google.android.feature.PIXEL_2025_MIDYEAR_EXPERIENCE" />
+    <feature name="com.google.android.feature.ASI" />
+    <feature name="com.google.android.feature.CONTEXTUAL_SEARCH" />
+    <feature name="com.google.android.feature.CONTEXTUAL_SEARCH_LIVE_TRANSLATE" />
+    <feature name="com.google.android.feature.ADAPTIVE_CHARGING" />
+    <feature name="com.google.android.feature.AMBIENT_DATA" />
+    <feature name="com.google.android.feature.TURBO_PRELOAD" />
+    <feature name="com.google.android.feature.PERSONAL_SAFETY" />
+    <feature name="com.google.android.feature.GEMINI_EXPERIENCE" />
+    <feature name="com.google.android.feature.NEXT_GENERATION_ASSISTANT" />
+    <feature name="com.google.android.apps.dialer.SUPPORTED" />
+    <feature name="com.google.android.feature.CALL_SCREENING" />
+    <feature name="com.google.android.feature.AUTOMATIC_CALL_SCREENING" />
+    <feature name="com.google.android.feature.AER_OPTIMIZED" />
+    <feature name="android.software.wallet_location_based_suggestions" />
+    <feature name="com.android.systemui.SUPPORTS_DRAG_ASSISTANT_TO_SPLIT" />
+    <allow-in-power-save package="com.google.android.apps.safetyhub" />
+</config>

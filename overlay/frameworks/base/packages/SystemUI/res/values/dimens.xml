@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Micrometers per pixel: 25400 / ppi. Panel is 6.85" 1216x2688, i.e. ~430.7 ppi
+         (diagonal 2950 px / 6.85 in). Used by SystemUI to size the UDFPS icon / illumination dot. -->
+    <item name="pixel_pitch" format="float" type="dimen">58.97</item>
+
+    <!-- FrameworksResTarget_Vendor sets android:rounded_corner_content_padding to 0dp,
+         which leaves 0px inset on the left vs 65px (ongoing_appops_dot_min_padding=20dp)
+         on the right. Match both sides symmetrically (~66px visual margin, aligned with QS). -->
+    <dimen name="rounded_corner_content_padding">12dp</dimen>
+    <dimen name="ongoing_appops_dot_min_padding">12dp</dimen>
+</resources>

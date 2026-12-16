@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
+        android:key="nubia_slider_category"
+        android:title="@string/nubia_slider_category">
+
+        <ListPreference
+            android:key="nubia_slide_on"
+            android:title="@string/slide_on_title"
+            android:dialogTitle="@string/slide_on_title"
+            android:entries="@array/action_labels"
+            android:entryValues="@array/action_ids"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="nubia_slide_off"
+            android:title="@string/slide_off_title"
+            android:dialogTitle="@string/slide_off_title"
+            android:entries="@array/action_labels"
+            android:entryValues="@array/action_ids"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="nubia_camera_btn_category"
+        android:title="@string/nubia_camera_btn_category">
+
+        <ListPreference
+            android:key="nubia_cam_half"
+            android:title="@string/cam_half_title"
+            android:dialogTitle="@string/cam_half_title"
+            android:entries="@array/action_labels"
+            android:entryValues="@array/action_ids"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="nubia_cam_full"
+            android:title="@string/cam_full_title"
+            android:dialogTitle="@string/cam_full_title"
+            android:entries="@array/action_labels"
+            android:entryValues="@array/action_ids"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="nubia_cam_double"
+            android:title="@string/cam_double_title"
+            android:dialogTitle="@string/cam_double_title"
+            android:entries="@array/action_labels"
+            android:entryValues="@array/action_ids"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="nubia_behavior_category"
+        android:title="@string/nubia_behavior_category">
+
+        <ListPreference
+            android:key="nubia_cam_half_delay"
+            android:title="@string/cam_half_delay_title"
+            android:dialogTitle="@string/cam_half_delay_title"
+            android:entries="@array/cam_half_delay_entries"
+            android:entryValues="@array/cam_half_delay_values"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="nubia_cam_passthrough"
+            android:title="@string/cam_passthrough_title"
+            android:summary="@string/cam_passthrough_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="nubia_cam_screen_off"
+            android:title="@string/cam_screen_off_title"
+            android:summary="@string/cam_screen_off_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="nubia_btn_haptic"
+            android:title="@string/btn_haptic_title"
+            android:summary="@string/btn_haptic_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="nubia_audio_haptics_category"
+        android:title="@string/nubia_audio_haptics_category">
+
+        <ListPreference
+            android:key="nubia_speaker_eq"
+            android:title="@string/speaker_eq_title"
+            android:dialogTitle="@string/speaker_eq_title"
+            android:entries="@array/speaker_eq_entries"
+            android:entryValues="@array/speaker_eq_values"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="nubia_vibrator_gain"
+            android:title="@string/vibrator_gain_title"
+            android:dialogTitle="@string/vibrator_gain_title"
+            android:entries="@array/vibrator_gain_entries"
+            android:entryValues="@array/vibrator_gain_values"
+            android:persistent="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

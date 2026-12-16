@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same privileged permissions as stock MyOS grants to the Nubia camera
+     (privapp-permissions-device.xml + com.android.camera.xml). -->
+<permissions>
+    <privapp-permissions package="com.android.camera">
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.WRITE_MEDIA_STORAGE"/>
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,15 @@
+# Stock vendor_sepolicy.cil omits vendor_qmipriod search permission on
+# /data/vendor/qmipriod (vendor_qmipriod_data_file), causing a 5s crash loop and
+# UPDATABLE_CRASHING when vendor.nicmd sets persist.vendor.data.qmipriod_load=1.
+on post-fs-data
+    setprop persist.vendor.data.qmipriod_load 0
+
+on boot
+    write /sys/class/leds/vibrator/gain 0xD4
+
+on property:persist.sys.nubia.vibrator_gain=*
+    write /sys/class/leds/vibrator/gain ${persist.sys.nubia.vibrator_gain}
+
+on property:persist.vendor.data.qmipriod_load=1
+    stop vendor.qmipriod
+    setprop persist.vendor.data.qmipriod_load 0

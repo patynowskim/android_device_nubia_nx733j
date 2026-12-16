@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ported stock ZTE/Nubia apps use non-SDK APIs that exist in the stock framework. -->
+<config>
+    <hidden-api-whitelisted-app package="com.android.camera"/>
+    <hidden-api-whitelisted-app package="com.zte.zsound"/>
+    <hidden-api-whitelisted-app package="cn.zte.chargeseparation"/>
+    <hidden-api-whitelisted-app package="cn.zte.gameaiasst"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gameassist"/>
+    <hidden-api-whitelisted-app package="com.zte.gamecardassist"/>
+    <hidden-api-whitelisted-app package="cn.zte.gamefloat"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamehelperline"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamepi"/>
+    <hidden-api-whitelisted-app package="com.zte.game.plugintrigger"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamelauncher"/>
+    <hidden-api-whitelisted-app package="com.zte.zgesture"/>
+    <hidden-api-whitelisted-app package="cn.nubia.keymapcenter"/>
+    <hidden-api-whitelisted-app package="com.zte.powersavemode"/>
+    <hidden-api-whitelisted-app package="com.zte.thermald"/>
+    <hidden-api-whitelisted-app package="com.zte.thermalbridge"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamelab"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamenotes"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamepad"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamehelpmodule"/>
+    <hidden-api-whitelisted-app package="cn.nubia.gamehighlights"/>
+    <hidden-api-whitelisted-app package="com.zte.emode"/>
+    <hidden-api-whitelisted-app package="com.zte.mifavor.splitscreengroup"/>
+    <hidden-api-whitelisted-app package="cn.nubia.touping"/>
+    <hidden-api-whitelisted-app package="com.android.ztescreenshot"/>
+    <hidden-api-whitelisted-app package="com.zte.floatassist"/>
+    <hidden-api-whitelisted-app package="cn.nubia.virtualgamehandle"/>
+    <hidden-api-whitelisted-app package="com.zte.livewallpaper"/>
+    <hidden-api-whitelisted-app package="cn.nubia.photoeditor"/>
+</config>

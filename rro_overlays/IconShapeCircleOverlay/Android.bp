@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "IconShapeCircleOverlay",
+    product_specific: true,
+}
