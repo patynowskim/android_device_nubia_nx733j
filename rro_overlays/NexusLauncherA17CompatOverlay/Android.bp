@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "NexusLauncherA17CompatOverlay",
+    product_specific: true,
+}

@@ -163,7 +163,9 @@ PRODUCT_PACKAGES += \
     SystemUIClocks-NumOverlap \
     SystemUIClocks-Weather \
     NexusLauncherRelease \
+    NexusLauncherA17CompatOverlay \
     WallpaperPickerGoogleRelease \
+    WallpaperPickerA17CompatOverlay \
     MagicPortraitWallpapers \
     PixelThemesStub2025_and_newer \
     PixelWallpapers2025 \
