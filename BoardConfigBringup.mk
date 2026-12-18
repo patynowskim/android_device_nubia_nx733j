@@ -76,34 +76,21 @@ BOARD_AVB_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/root.pem
 # Índice de rollback de desarrollo, fijo y explícito (no imita índices stock).
 BOARD_AVB_ROLLBACK_INDEX := 1
 
-# Particiones encadenadas hacia vbmeta raíz. Locations 1-3 reproducen el
-# esquema stock; 4-6 son asignaciones de desarrollo para el resto.
+# Particiones encadenadas hacia vbmeta raíz. Locations 1-3 reproducen la
+# topología stock (recovery:1, vbmeta_system:2, boot:3); init_boot, vendor_boot
+# y dtbo van embebidas como descriptores directos dentro de vbmeta.
 # Rollback indices >= stock TrustZone floors (boot loc3 >= 1764547200,
 # vbmeta_system loc2 >= 1777593600).
 BOARD_AVB_BOOT_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/boot.pem
 BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_BOOT_ROLLBACK_INDEX := 1780000000
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 3
+BOARD_AVB_BOOT_ADD_HASH_FOOTER_ARGS += --prop com.android.build.boot.security_patch:$(PLATFORM_SECURITY_PATCH)
 
 BOARD_AVB_RECOVERY_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/recovery.pem
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
-
-BOARD_AVB_INIT_BOOT_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/init_boot.pem
-BOARD_AVB_INIT_BOOT_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX := 1780000000
-BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX_LOCATION := 4
-
-BOARD_AVB_VENDOR_BOOT_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/vendor_boot.pem
-BOARD_AVB_VENDOR_BOOT_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX := 1780000000
-BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION := 5
-
-BOARD_AVB_DTBO_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/dtbo.pem
-BOARD_AVB_DTBO_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_DTBO_ROLLBACK_INDEX := 1780000000
-BOARD_AVB_DTBO_ROLLBACK_INDEX_LOCATION := 6
 
 # vbmeta_system encadenado: system, system_ext y product reconstruidos con
 # hashtrees nuevos; el descriptor lo incluye el build desde cada imagen.
