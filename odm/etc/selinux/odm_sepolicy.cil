@@ -1,0 +1,10 @@
+; NX733J odm policy additions (compiled on-device together with plat/system_ext/product/vendor).
+; Opt-in modem diag logger (odm/etc/init/nx733j-modemdiag.rc). Stock only launches diag_mdlog
+; from ssdaemon, so give init a transition into vendor_qlogd and keep that one diagnostic domain
+; permissive; the rest of the system stays enforcing.
+(typetransition init_202404 vendor_qlogd_exec process vendor_qlogd)
+(allow init_202404 vendor_qlogd_exec (file (read getattr map execute open)))
+(allow init_202404 vendor_qlogd (process (transition siginh rlimitinh)))
+(allow vendor_qlogd vendor_qlogd_exec (file (read getattr map execute open entrypoint)))
+(allow vendor_qlogd init_202404 (process (sigchld)))
+(typepermissive vendor_qlogd)
