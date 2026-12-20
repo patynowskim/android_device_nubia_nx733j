@@ -14,4 +14,13 @@ for p in system_ext product; do
   [ -f "$O/$p/etc/selinux/mapping/$VER.cil" ] && args+=("$O/$p/etc/selinux/mapping/$VER.cil")
 done
 args+=("$V/plat_pub_versioned.cil" "$V/vendor_sepolicy.cil" "$ODM")
-"$SECILC" -m -M true -G -N -c 30 "${args[@]}" -o /dev/null -f /dev/null && echo "sepolicy OK"
+# 1) exactly what init runs on the device (-N: neverallows are not enforced there)
+"$SECILC" -m -M true -G -N -c 30 "${args[@]}" -o /dev/null -f /dev/null
+# 2) neverallow audit: the stock A15 vendor policy already violates dozens of A17
+#    platform neverallows, so only report the ones whose offending allow is in our odm cil.
+bad=$("$SECILC" -m -M true -G -c 30 "${args[@]}" -o /dev/null -f /dev/null 2>&1 \
+      | grep -B4 -A1 -F "allow at $ODM:" || true)
+if [ -n "$bad" ]; then
+  echo "neverallow violations introduced by $ODM:"; echo "$bad"; exit 1
+fi
+echo "sepolicy OK"
