@@ -1,0 +1,13 @@
+# Diagnostic only: capture modem diag (F3/log) from the first second of boot.
+# Active only when the bootloader-supplied bootconfig has androidboot.nx733j_mdiag=11.
+on post-fs-data && property:ro.boot.nx733j_mdiag=11
+    mkdir /data/vendor/modemdiag 0777 root root
+
+on property:init.svc.vendor.diag-router=running && property:ro.boot.nx733j_mdiag=11
+    start nx733j_mdlog
+
+service nx733j_mdlog /vendor/bin/diag_mdlog -f /vendor/etc/default_modem_logmask.cfg -o /data/vendor/modemdiag -s 200 -n 6 -e
+    user root
+    group system oem_2901 diag shell
+    disabled
+    oneshot
