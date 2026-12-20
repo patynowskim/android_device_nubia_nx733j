@@ -1,0 +1,11 @@
+# Modem RF bring-up watchdog: if the modem comes up with RF not initialised (OFFLINE, no bands,
+# RIL "RF_HARDWARE_ISSUE"), restart the modem processor until it is (see modemwd/).
+service nx733j_modemwd /odm/bin/nx733j_modemwd
+    class late_start
+    user root
+    group system radio
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start nx733j_modemwd

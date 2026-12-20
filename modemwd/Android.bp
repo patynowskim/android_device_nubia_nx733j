@@ -1,0 +1,8 @@
+// Modem RF bring-up watchdog, installed to /odm/bin (started by odm/etc/init/nx733j-modemwd.rc).
+cc_binary {
+    name: "nx733j_modemwd",
+    srcs: ["nx733j_modemwd.c"],
+    device_specific: true,
+    shared_libs: ["liblog"],
+    cflags: ["-Wall", "-Werror"],
+}
