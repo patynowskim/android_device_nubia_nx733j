@@ -1,0 +1,3 @@
+# init.rc creates /data/nfc for the NFC stack, but no file_contexts entry labels it,
+# so it ends up as system_data_file and NfcService cannot write nfaStorage.bin* / event_log.
+/data/nfc(/.*)?                                 u:object_r:nfc_data_file:s0
