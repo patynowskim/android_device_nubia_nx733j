@@ -1,0 +1,20 @@
+# NX733J LineageOS recovery: platform glue the generic recovery init.rc needs.
+#
+# bootable/recovery/etc/init.rc only builds the USB gadget when
+# sys.usb.configfs=1 and binds it to ${sys.usb.controller}; nothing set either,
+# so the A17 recovery ran with no USB at all (no adb, no fastbootd) and looked
+# hung on the boot logo.
+
+on early-init
+    # minui brightness: the panel exposes a backlight class device, not
+    # leds/lcd-backlight (recovery's default).
+    setprop ro.recovery.ui.brightness_file /sys/class/backlight/panel0-backlight/brightness
+    setprop ro.recovery.ui.max_brightness_file /sys/class/backlight/panel0-backlight/max_brightness
+
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}
+
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice

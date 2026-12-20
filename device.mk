@@ -5,7 +5,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression_wit
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/ramdisk/first_stage_ramdisk/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+    $(DEVICE_PATH)/ramdisk/first_stage_ramdisk/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom \
+    $(DEVICE_PATH)/rc/recovery/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc
 
 # Bluetooth classic profiles. The stock Android 15 vendor does not define the
 # bluetooth.profile.* properties that the Android 16 Bluetooth module requires,
