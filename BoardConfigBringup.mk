@@ -52,6 +52,12 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true \
     androidboot.serialconsole=0
 
+# userdebug/eng: capture modem diag from the first second of boot; kept only when RF fails
+# (odm/etc/init/nx733j-modemdiag.rc, modemwd/). Not in user builds.
+ifneq ($(TARGET_BUILD_VARIANT),user)
+BOARD_BOOTCONFIG += androidboot.nx733j_mdiag=11
+endif
+
 # --- Vendor ramdisk: módulos stock con listas separadas normal/recovery ---
 # 306 módulos; listas de 106/303 entradas (docs/RAMDISK-LOAD-AUDIT.md).
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
