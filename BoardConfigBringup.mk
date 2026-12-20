@@ -76,9 +76,12 @@ BOARD_AVB_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/root.pem
 # Índice de rollback de desarrollo, fijo y explícito (no imita índices stock).
 BOARD_AVB_ROLLBACK_INDEX := 1
 
-# Particiones encadenadas hacia vbmeta raíz. Locations 1-3 reproducen la
-# topología stock (recovery:1, vbmeta_system:2, boot:3); init_boot, vendor_boot
-# y dtbo van embebidas como descriptores directos dentro de vbmeta.
+# Particiones encadenadas hacia vbmeta raíz: vbmeta_system:2 y boot:3.
+# recovery, init_boot, vendor_boot, dtbo y las imágenes preservadas
+# (vendor, odm, vendor_dlkm, system_dlkm) van embebidas como descriptores
+# directos dentro de vbmeta (evitar cadena RSA-4096 en recovery mantiene
+# vbmeta.img <= 8192 bytes para el límite del ABL NX733J; los descriptores
+# de vendor/odm/*_dlkm los añade automáticamente build/make/core/Makefile).
 # Rollback indices >= stock TrustZone floors (boot loc3 >= 1764547200,
 # vbmeta_system loc2 >= 1777593600).
 BOARD_AVB_BOOT_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/boot.pem
@@ -86,11 +89,6 @@ BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_BOOT_ROLLBACK_INDEX := 1780000000
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 3
 BOARD_AVB_BOOT_ADD_HASH_FOOTER_ARGS += --prop com.android.build.boot.security_patch:$(PLATFORM_SECURITY_PATCH)
-
-BOARD_AVB_RECOVERY_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/recovery.pem
-BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
-BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 
 # vbmeta_system encadenado: system, system_ext y product reconstruidos con
 # hashtrees nuevos; el descriptor lo incluye el build desde cada imagen.
@@ -113,17 +111,6 @@ ifneq ($(strip $(NX733J_PRESERVED_MK)),)
 -include $(NX733J_PRESERVED_MK)
 endif
 
-# Con imágenes preservadas, el vbmeta raíz incorpora sus descriptores stock
-# (los bytes son los auditados; no se les añade otro footer).
-ifdef BOARD_PREBUILT_VENDORIMAGE
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(BOARD_PREBUILT_VENDORIMAGE)
-endif
-ifdef BOARD_PREBUILT_ODMIMAGE
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(BOARD_PREBUILT_ODMIMAGE)
-endif
-ifdef BOARD_PREBUILT_VENDOR_DLKMIMAGE
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(BOARD_PREBUILT_VENDOR_DLKMIMAGE)
-endif
-ifdef BOARD_PREBUILT_SYSTEM_DLKMIMAGE
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(BOARD_PREBUILT_SYSTEM_DLKMIMAGE)
-endif
+# Con imágenes preservadas, build/make/core/Makefile (check-and-set-avb-args)
+# ya añade --include_descriptors_from_image para vendor, odm, vendor_dlkm y
+# system_dlkm; no duplicarlos aquí para mantener vbmeta.img <= 8192 bytes.
