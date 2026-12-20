@@ -9,11 +9,15 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 AVBTOOL=${AVBTOOL:-avbtool}
 W=$(mktemp -d); trap 'sudo rm -rf "$W"' EXIT
 sudo fsck.erofs --extract="$W/root" --xattrs "$STOCK" >/dev/null
+if [ -n "${VENDOR_SELINUX:-}" ]; then  # host-side compile check of the whole split policy
+  "$HERE/tools/check_sepolicy.sh" "$VENDOR_SELINUX" "$HERE/odm/etc/selinux/odm_sepolicy.cil"
+fi
 ODM_OUT=${ODM_OUT:-$HERE/../../../out/target/product/nx733j/odm}
 label() {  # path -> selinux label for files we add
   case "$1" in
     bin/nx733j_modemwd) echo u:object_r:nx733j_modemwd_exec:s0 ;;
     bin/*)         echo u:object_r:vendor_file:s0 ;;
+    etc/selinux/*property_contexts) echo u:object_r:property_contexts_file:s0 ;;
     etc/selinux/*) echo u:object_r:sepolicy_file:s0 ;;
     *)             echo u:object_r:vendor_configs_file:s0 ;;
   esac
@@ -27,6 +31,7 @@ for f in nx733j_modemwd; do
   sudo install -D -m 0755 "$ODM_OUT/bin/$f" "$W/root/bin/$f"
   sudo setfattr -n security.selinux -v "$(label "bin/$f")" "$W/root/bin/$f"
 done
+sudo setfattr -n security.selinux -v u:object_r:vendor_file:s0 "$W/root/bin"
 sudo mkfs.erofs -zlz4hc -T 1230768000 --mount-point=/odm "$W/odm.img" "$W/root/" >/dev/null
 sudo cat "$W/odm.img" > "$OUT"
 $AVBTOOL add_hashtree_footer --image "$OUT" --partition_name odm --partition_size "$PSIZE" \

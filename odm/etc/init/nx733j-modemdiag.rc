@@ -11,3 +11,25 @@ service nx733j_mdlog /vendor/bin/diag_mdlog -f /vendor/etc/default_modem_logmask
     group system oem_2901 diag shell
     disabled
     oneshot
+
+# nx733j_modemwd reports the RF verdict once boot completes: stop the logger, then keep the
+# log of a failing boot (fail-*) or drop it.
+on property:vendor.nx733j.modemwd=ok && property:ro.boot.nx733j_mdiag=11
+    stop nx733j_mdlog
+    start nx733j_mdclean_ok
+
+on property:vendor.nx733j.modemwd=fail && property:ro.boot.nx733j_mdiag=11
+    stop nx733j_mdlog
+    start nx733j_mdclean_fail
+
+service nx733j_mdclean_ok /odm/bin/nx733j_modemwd --clean ok
+    user root
+    group system
+    disabled
+    oneshot
+
+service nx733j_mdclean_fail /odm/bin/nx733j_modemwd --clean fail
+    user root
+    group system
+    disabled
+    oneshot

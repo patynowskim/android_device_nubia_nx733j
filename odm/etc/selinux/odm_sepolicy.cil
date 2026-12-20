@@ -29,4 +29,23 @@
 (allow nx733j_modemwd vendor_sysfs_ssr (file (read open getattr)))
 (allow nx733j_modemwd vendor_sysfs_rproc_state (file (read write open getattr)))
 (allow nx733j_modemwd kmsg_device_202404 (chr_file (write open getattr)))
-(typepermissive nx733j_modemwd)
+; boot modem diag capture handling: stop diag_mdlog, keep/drop its log
+
+(allow nx733j_modemwd vendor_qlogd (process (signal)))
+(allow nx733j_modemwd vendor_data_file (dir (search read open getattr write add_name remove_name)))
+(allow nx733j_modemwd vendor_data_file (file (getattr unlink rename)))
+(allow nx733j_modemwd vendor_file (dir (search read open getattr)))
+
+(dontaudit nx733j_modemwd shell_data_file_202404 (dir (search)))
+(dontaudit nx733j_modemwd shell_test_data_file_202404 (dir (search)))
+(allow nx733j_modemwd bootloader_prop_202404 (file (read open getattr map)))
+; vendor.nx733j.modemwd: RF verdict published by the watchdog for the diag logger rc
+(type vendor_nx733j_modemwd_prop)
+(roletype object_r vendor_nx733j_modemwd_prop)
+(typeattributeset property_type (vendor_nx733j_modemwd_prop))
+(typeattributeset vendor_property_type (vendor_nx733j_modemwd_prop))
+(typeattributeset vendor_internal_property_type (vendor_nx733j_modemwd_prop))
+(allow nx733j_modemwd property_socket_202404 (sock_file (write)))
+(allow nx733j_modemwd init_202404 (unix_stream_socket (connectto)))
+(allow nx733j_modemwd vendor_nx733j_modemwd_prop (property_service (set)))
+(allow nx733j_modemwd vendor_nx733j_modemwd_prop (file (read open getattr map)))

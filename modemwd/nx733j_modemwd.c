@@ -17,12 +17,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/time.h>
 #include <time.h>
 #include <unistd.h>
 
 #define LOG_TAG "nx733j_modemwd"
 #include <log/log.h>
+#include <sys/system_properties.h>
 
 #ifndef AF_QIPCRTR
 #define AF_QIPCRTR 42
@@ -139,16 +141,55 @@ static int write_str(const char *path, const char *s) {
     return err;
 }
 
-int main(void) {
+/*
+ * Opt-in boot-time modem diag capture (odm/etc/init/nx733j-modemdiag.rc, bootconfig
+ * androidboot.nx733j_mdiag=11): once RF state is known, stop diag_mdlog. Keep the log of a
+ * boot where RF failed (renamed to fail-<epoch>-<name>), drop it otherwise.
+ */
+#define DIAG_DIR "/data/vendor/modemdiag"
+/* Tell init the RF verdict; odm/etc/init/nx733j-modemdiag.rc then stops the logger and runs
+ * "nx733j_modemwd --clean ok|fail". */
+static void finish_diag(int rf_failed) {
+    char v[PROP_VALUE_MAX] = "";
+    __system_property_get("ro.boot.nx733j_mdiag", v);
+    if (strcmp(v, "11")) return;
+    __system_property_set("vendor.nx733j.modemwd", rf_failed ? "fail" : "ok");
+}
+
+static int clean_diag(const char *verdict) {
+    int keep = !strcmp(verdict, "fail");
+    sleep(2); /* let the logger close its files */
+    DIR *d = opendir(DIAG_DIR);
+    if (!d) return 0;
+    struct dirent *e;
+    while ((e = readdir(d))) {
+        if (strncmp(e->d_name, "diag_", 5)) continue;
+        char p[512], q[512];
+        snprintf(p, sizeof(p), DIAG_DIR "/%s", e->d_name);
+        if (keep) {
+            snprintf(q, sizeof(q), DIAG_DIR "/fail-%ld-%s", (long)time(NULL), e->d_name);
+            rename(p, q);
+        } else {
+            unlink(p);
+        }
+    }
+    closedir(d);
+    if (keep) logk("kept boot modem diag log in " DIAG_DIR "/fail-*");
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc > 2 && !strcmp(argv[1], "--clean")) return clean_diag(argv[2]);
     char state[256];
     if (find_mss(state, sizeof(state))) { logk("modem remoteproc not found"); return 0; }
     /* Give a normal boot time to settle: RF normally reports bands within a few seconds. */
     int mode = -1, st = -1;
     for (int i = 0; i < 30; i++) {
         st = rf_state(&mode);
-        if (st == 1) { logk("RF up at %.1fs (mode 0x%02x), nothing to do", uptime(), mode); return 0; }
+        if (st == 1) { logk("RF up at %.1fs (mode 0x%02x), nothing to do", uptime(), mode); finish_diag(0); return 0; }
         sleep(1);
     }
+    finish_diag(1);
     for (int attempt = 1; attempt <= 3; attempt++) {
         logk("RF down at %.1fs (state %d, mode 0x%02x): restarting modem, attempt %d", uptime(), st, mode, attempt);
         int e1 = write_str(state, "stop"), e2;
