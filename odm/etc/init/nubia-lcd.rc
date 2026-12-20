@@ -1,0 +1,23 @@
+# NOTE: lives in the prebuilt odm image (/odm/etc/init/) so that it runs as vendor_init.
+# ZTE's own init.rc imports /vendor/etc/init/hw/init.vendor.rc (battery/charging/LED/thermal
+# mode/zram-writeback nodes and triggers); LineageOS' init.rc does not, so do it here.
+import /vendor/etc/init/hw/init.vendor.rc
+
+# ZTE's own init.rc imports /vendor/etc/init/hw/init.vendor.rc, which hands the panel
+# proc nodes to "system". LineageOS' init.rc does not, so do just the LCD part here
+# (needed for fingerprint HBM illumination and display tweaks).
+on boot
+    chown system system /proc/driver/lcd_hbm
+    chmod 0666 /proc/driver/lcd_hbm
+    chown system system /proc/driver/lcd_hdr
+    chmod 0666 /proc/driver/lcd_hdr
+    chown system system /proc/driver/lcd_aod_bl
+    chmod 0666 /proc/driver/lcd_aod_bl
+    chown system system /proc/driver/sec_lcd_aod_bl
+    chmod 0666 /proc/driver/sec_lcd_aod_bl
+    chown system system /proc/driver/lcd_color_gamut
+    chmod 0666 /proc/driver/lcd_color_gamut
+    chown system system /proc/driver/lcd_fps
+    chmod 0666 /proc/driver/lcd_fps
+    chown system system /proc/driver/lcd_acl
+    chmod 0666 /proc/driver/lcd_acl

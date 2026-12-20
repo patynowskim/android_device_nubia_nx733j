@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Build the NX733J odm image: stock odm (erofs, with SELinux xattrs) + files from ../odm/.
+# Usage: build_odm.sh <stock_odm.img> <out.img> [partition_size]
+# Needs erofs-utils (mkfs.erofs, fsck.erofs), attr (setfattr), sudo for xattrs, avbtool (AVBTOOL env).
+set -euo pipefail
+STOCK=$1; OUT=$2; PSIZE=${3:-897024}
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+AVBTOOL=${AVBTOOL:-avbtool}
+W=$(mktemp -d); trap 'sudo rm -rf "$W"' EXIT
+sudo fsck.erofs --extract="$W/root" --xattrs "$STOCK" >/dev/null
+label() {  # path -> selinux label for files we add
+  case "$1" in
+    etc/selinux/*) echo u:object_r:sepolicy_file:s0 ;;
+    *)             echo u:object_r:vendor_configs_file:s0 ;;
+  esac
+}
+(cd "$HERE/odm" && find . -type f | sed 's#^\./##') | while read -r f; do
+  sudo install -D -m 0644 "$HERE/odm/$f" "$W/root/$f"
+  sudo setfattr -n security.selinux -v "$(label "$f")" "$W/root/$f"
+done
+sudo mkfs.erofs -zlz4hc -T 1230768000 --mount-point=/odm "$W/odm.img" "$W/root/" >/dev/null
+sudo cat "$W/odm.img" > "$OUT"
+$AVBTOOL add_hashtree_footer --image "$OUT" --partition_name odm --partition_size "$PSIZE" \
+    --hash_algorithm sha256 --block_size 4096 --do_not_generate_fec
+echo "built $OUT ($(stat -c%s "$OUT") bytes)"
