@@ -76,6 +76,11 @@ BOARD_AVB_KEY_PATH := $(NX733J_AVB_KEYS_DIR)/root.pem
 # Índice de rollback de desarrollo, fijo y explícito (no imita índices stock).
 BOARD_AVB_ROLLBACK_INDEX := 1
 
+# El ABL de ZTE marca el slot como unbootable con vbmeta Flags 0 firmado con
+# clave no OEM (aun desbloqueado). Flags 2 (VERIFICATION_DISABLED) es lo que
+# arranca en el NX733J (igual que las imágenes A16/A17 verificadas).
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 2
+
 # Particiones encadenadas hacia vbmeta raíz: vbmeta_system:2 y boot:3.
 # recovery, init_boot, vendor_boot, dtbo y las imágenes preservadas
 # (vendor, odm, vendor_dlkm, system_dlkm) van embebidas como descriptores
