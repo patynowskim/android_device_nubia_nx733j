@@ -42,7 +42,7 @@ BOARD_PREBUILT_DTBOIMAGE := $(NX733J_PROVIDER_DIR)/dtbo/dtbo.img
 # las líneas idénticas se declaran como lista (sin el \n final del stock:
 # diferencia cosmética, no funcional). Detalle en docs/BUILD-ADAPTER.md.
 # Bootconfig and vendor_cmdline matching stock enforcing configuration.
-BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 nosoftlockup console=ttynull qcom_geni_serial.con_enabled=0 bootconfig
+BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 nosoftlockup console=ttynull qcom_geni_serial.con_enabled=0
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
