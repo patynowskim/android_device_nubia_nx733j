@@ -65,3 +65,7 @@
 ; audio HAL / power-opt service property reads
 (allow hal_audio_default vendor_pd_locater_dbg_prop (file (read open getattr map)))
 (allow vendor_hal_poweroptservice_qti vendor_soc_name_prop (file (read open getattr map)))
+; NFC: servicemanager pings the vendor NFC HAL for its debug/ready checks; the NFC app probes
+; /data/vendor/nfc, which it must not use (coredomain->vendor data neverallow) -> silence only.
+(allow servicemanager_202404 hal_nfc_default (binder (call)))
+(dontaudit nfc_202404 vendor_nfc_vendor_data_file (dir (search)))
