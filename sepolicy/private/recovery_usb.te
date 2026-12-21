@@ -13,3 +13,9 @@ recovery_only(`
 recovery_only(`
   permissive hal_bootctl_default;
 ')
+
+# nx733j-usb-up.sh relabels the vbmeta*/dtbo* nodes for fastbootd (recovery only).
+recovery_only(`
+  allow recovery block_device:blk_file relabelfrom;
+  allow recovery boot_block_device:blk_file relabelto;
+')

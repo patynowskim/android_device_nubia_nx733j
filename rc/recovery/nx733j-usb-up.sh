@@ -15,3 +15,10 @@ i=0; while [ ! -e /sys/class/udc/$udc ] && [ $i -lt 100 ]; do
   sleep 0.1; i=$((i+1))
 done
 log "mode=$(cat $m) udc=$(ls /sys/class/udc)"
+
+# vbmeta*/dtbo* carry a vendor-only label on Android; in recovery they are plain block_device,
+# which fastbootd may not write. Relabel the nodes (recovery tmpfs /dev only) so
+# `fastboot flash vbmeta|vbmeta_system|dtbo` works.
+for p in vbmeta_a vbmeta_b vbmeta_system_a vbmeta_system_b dtbo_a dtbo_b; do
+  n=$(readlink -f /dev/block/by-name/$p) && [ -b "$n" ] && chcon u:object_r:boot_block_device:s0 "$n"
+done
