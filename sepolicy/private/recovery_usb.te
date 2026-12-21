@@ -1,0 +1,6 @@
+# Recovery only: ueventd loads ADSP firmware from the modem image that
+# nx733j-usb-up.sh mounts (plain vfat, no vendor labels in the recovery policy).
+recovery_only(`
+  allow ueventd vfat:dir r_dir_perms;
+  allow ueventd vfat:file r_file_perms;
+')

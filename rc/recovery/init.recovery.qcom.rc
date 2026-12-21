@@ -18,3 +18,18 @@ on init
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    mkdir /firmware 0771 system system
+    start nx733j_usb_up
+
+# The USB role (and charger state) comes from pmic_glink/UCSI, which runs on the ADSP. Android
+# boots the ADSP from the vendor firmware mount; recovery has neither, so dwc3-msm stays in
+# mode "none" and no UDC appears (no adb/fastbootd). nx733j-usb-up.sh mounts the modem image at
+# /firmware (ueventd looks in /firmware/image/), boots the ADSP and cycles the dwc3 role. It
+# runs in the recovery domain: init may not write generic sysfs (init.te neverallow) and the
+# recovery policy has no vendor labels for these nodes.
+service nx733j_usb_up /system/bin/sh /system/bin/nx733j-usb-up.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    oneshot
+    disabled
