@@ -22,3 +22,21 @@ is all zero and RIL gets `RADIO_POWER error 70 RF_HARDWARE_ISSUE`. Intermittent.
   `vendor.diag-router` starts, i.e. before the modem boots. Enabled only with bootconfig
   `androidboot.nx733j_mdiag=11`; output in /data/vendor/modemdiag (needs SELinux permissive for qlogd).
   Decode with the QShrink db from `/vendor/firmware_mnt/image/pakala/qdsp6m.qdb`.
+
+## 2026-12-21: failing-boot capture (11 boots, watchdog recovered each)
+
+Decoded with `qmdl_f3.py` against `ok1/`:
+
+| RFFE driver load order | OK boot | failing boots |
+|---|---|---|
+| | `0x72e -> 0x839 -> 0x83b` | `0x83a -> 0x72e -> (no 0x839)` + `rfc_cmw.cpp:3937 create_cmn_rf_devices RFC ERROR Physical dev_id 173993166 instance 0 not available. Cannot use RFC.` and the same for `dev_id 324988110` after `0x83b` |
+
+`rfm_init: END. status 0` appears in both, so "RF init finished" is not a success marker; the
+signature is the missing RFFE front-end device (driver `rffe_pid0x839_40.mbn`) during the
+modem's bus scan. The device is present and works after a modem-only restart, i.e. it is a
+power/reset-state race at scan time, not a hardware fault. Earlier data: SSR >= 34 s after boot
+always recovers, 9.7 s / 13.9 s did not -> something on the platform side becomes ready ~30 s
+after boot. Next: identify the supply/reset of that front-end (RPMh votes during modem boot).
+
+Watchdog: rf_state() now treats RESETTING/SHUTTING_DOWN and an empty band list as
+indeterminate (keeps polling) instead of "up".

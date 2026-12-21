@@ -111,7 +111,11 @@ static int rf_state(int *mode_out) {
     int bands = 0;
     if (n >= 0 && (v = tlv(b, n, 0x01, &l)) && l == 8)
         for (int i = 0; i < 8; i++) bands |= v[i];
+    /* RF_HARDWARE_ISSUE signature: OFFLINE with no RF bands. RESETTING/SHUTTING_DOWN (right
+     * after an SSR) or a missing band list are transient: report "not reachable" so the
+     * caller keeps polling instead of declaring RF up. */
     if (mode == 0x03 && !bands) return 0;
+    if (mode == 0x04 || mode == 0x05 || !bands) return -1;
     return 1;
 }
 
