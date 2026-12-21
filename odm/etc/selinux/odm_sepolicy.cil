@@ -77,6 +77,7 @@
 (allow tee vendor_xbl_block_device (blk_file (read open getattr)))
 ; poweropt browses the USB script sysfs dir (perf HAL sys_*_comp reads are vendor neverallow: intended)
 (allow vendor_hal_poweroptservice_qti sysfs_usbscript (dir (search)))
+(allow vendor_hal_poweroptservice_qti sysfs_usbscript (file (read open getattr)))
 ; vndservicemanager/servicemanager ping vendor services; diag-router stops the logger
 (allow vndservicemanager_202404 vendor_cnd (binder (call)))
 (allow servicemanager_202404 vendor_hal_poweroptservice_qti (binder (call)))
