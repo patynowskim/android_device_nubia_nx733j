@@ -122,7 +122,7 @@ public class PartsApp extends Application {
         }
     }
 
-    private float maskAlpha() {
+    private float baseMaskAlpha() {
         float b = Settings.Global.getFloat(getContentResolver(), Actions.GLOBAL_FP_BRIGHTNESS, -1f);
         if (b < 0f || b > 1f) {
             b = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 128)
@@ -137,6 +137,24 @@ public class PartsApp extends Application {
             }
         }
         return MASK_ALPHAS[MASK_ALPHAS.length - 1];
+    }
+
+    // The table assumes the fingerprint HBM level equals the 1424.7-nit display-config peak.
+    // lcd_hbm (0x0FE0) can be brighter; if so the mask lets too much through and the whole
+    // screen brightens on press. Rescale for the real HBM luminance, tunable at runtime with
+    //   settings put global nubia_fp_hbm_nits <nits>
+    private static final float TABLE_HBM_NITS = 1424.7f;
+    static final String GLOBAL_FP_HBM_NITS = "nubia_fp_hbm_nits";
+    static final float DEFAULT_FP_HBM_NITS = 1424.7f;
+
+    private float maskAlpha() {
+        float a = baseMaskAlpha();
+        float hbm = Settings.Global.getFloat(getContentResolver(), GLOBAL_FP_HBM_NITS,
+                DEFAULT_FP_HBM_NITS);
+        if (!(hbm > 100f && hbm < 5000f)) hbm = DEFAULT_FP_HBM_NITS;
+        // (1 - a) is the transmitted fraction in gamma space for TABLE_HBM_NITS.
+        float t = (1f - a) * (float) Math.pow(TABLE_HBM_NITS / hbm, 1.0 / 2.2);
+        return Math.max(0f, Math.min(1f, 1f - t));
     }
 
     // Window parameters copied from stock's FingerprintSensorUi_ZTE (FloatWindowMaskView /

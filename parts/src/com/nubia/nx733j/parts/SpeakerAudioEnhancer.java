@@ -28,11 +28,14 @@ final class SpeakerAudioEnhancer {
     private static final float[] EQ_CUTOFFS = {
         110f, 220f, 420f, 750f, 1150f, 1750f, 3400f, 4400f, 6200f, 10500f, 20000f
     };
+    // Band 0 (<110 Hz) is cut hard: the micro-speakers cannot reproduce it and at high volume it
+    // only drives the cone to its excursion limit (audible crackle). Body boosts are capped so
+    // the chain keeps headroom; the low MBC band below makes the bass lift level-dependent.
     private static final float[][] EQ_GAINS = {
         {0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f},                                     // Off
-        {-1.0f, 9.0f, 8.5f, 6.5f, 3.5f, -5.5f, -11.0f, -3.5f, -10.0f, 1.0f, 5.0f},       // Pixel Rich (Balanced)
-        {-0.5f, 10.5f, 10.0f, 7.0f, 3.0f, -5.5f, -11.5f, -4.0f, -10.5f, 0.5f, 4.5f},     // Deep Bass
-        {-2.0f, 6.0f, 6.5f, 6.0f, 4.5f, -3.0f, -9.0f, -2.5f, -9.5f, 2.0f, 5.0f},         // Vocal / Movies
+        {-12.0f, 6.0f, 6.0f, 5.0f, 3.0f, -5.5f, -11.0f, -3.5f, -10.0f, 1.0f, 4.0f},      // Pixel Rich (Balanced)
+        {-12.0f, 7.5f, 7.0f, 5.5f, 2.5f, -5.5f, -11.5f, -4.0f, -10.5f, 0.5f, 3.5f},      // Deep Bass
+        {-12.0f, 4.0f, 4.5f, 4.5f, 4.0f, -3.0f, -9.0f, -2.5f, -9.5f, 2.0f, 4.0f},        // Vocal / Movies
     };
 
     private static final float[] MBC_CUTOFFS = {380f, 3200f, 20000f};
@@ -149,20 +152,23 @@ final class SpeakerAudioEnhancer {
         builder.setPreEqAllChannelsTo(eq);
 
         DynamicsProcessing.Mbc mbc = new DynamicsProcessing.Mbc(true, true, MBC_CUTOFFS.length);
-        float lowPre = (profile == PROFILE_BASS) ? 2.5f : (profile == PROFILE_VOCAL ? 0.5f : 2.0f);
-        float midPre = (profile == PROFILE_VOCAL) ? 1.5f : 0.5f;
+        float lowPre = (profile == PROFILE_BASS) ? 1.0f : 0.5f;
+        float midPre = (profile == PROFILE_VOCAL) ? 1.0f : 0.0f;
+        // Low band: compress loud bass (fast attack, 3:1 above -24 dB) instead of adding make-up
+        // gain, so the boost only applies at moderate levels.
         mbc.setBand(0, new DynamicsProcessing.MbcBand(
-                true, MBC_CUTOFFS[0], 5f, 90f, 1.6f, -18f, 6f, -90f, 1f, lowPre, 2.0f));
+                true, MBC_CUTOFFS[0], 3f, 80f, 3.0f, -24f, 6f, -90f, 1f, lowPre, 0f));
         mbc.setBand(1, new DynamicsProcessing.MbcBand(
-                true, MBC_CUTOFFS[1], 4f, 80f, 1.5f, -16f, 6f, -90f, 1f, midPre, 0.5f));
+                true, MBC_CUTOFFS[1], 4f, 80f, 2.0f, -18f, 6f, -90f, 1f, midPre, 0f));
         mbc.setBand(2, new DynamicsProcessing.MbcBand(
-                true, MBC_CUTOFFS[2], 3f, 70f, 1.5f, -15f, 6f, -90f, 1f, 0.5f, 0.5f));
+                true, MBC_CUTOFFS[2], 3f, 70f, 1.5f, -15f, 6f, -90f, 1f, 0f, 0f));
         builder.setMbcAllChannelsTo(mbc);
 
         DynamicsProcessing.Limiter limiter = new DynamicsProcessing.Limiter(
-                true, true, 0, 1.0f, 60.0f, 10.0f, -0.5f, 0.0f);
+                true, true, 0, 1.0f, 60.0f, 10.0f, -3.0f, 0.0f);
         builder.setLimiterAllChannelsTo(limiter);
-        builder.setInputGainAllChannelsTo(profile == PROFILE_BASS ? 1.0f : 1.5f);
+        // Headroom before the EQ boosts; the limiter (-3 dBFS) catches what is left.
+        builder.setInputGainAllChannelsTo(profile == PROFILE_BASS ? -4.0f : -3.0f);
         return builder.build();
     }
 }
