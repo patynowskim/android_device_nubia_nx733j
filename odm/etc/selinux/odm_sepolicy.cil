@@ -21,6 +21,7 @@
 (typetransition init_202404 nx733j_modemwd_exec process nx733j_modemwd)
 (allow init_202404 nx733j_modemwd_exec (file (read getattr map execute open)))
 (allow init_202404 nx733j_modemwd (process (transition)))
+(dontaudit init_202404 nx733j_modemwd (process (siginh rlimitinh noatsecure)))
 (allow nx733j_modemwd nx733j_modemwd_exec (file (read getattr map execute open entrypoint)))
 (allow nx733j_modemwd init_202404 (process (sigchld)))
 (allow nx733j_modemwd self (qipcrtr_socket (read write create getattr setattr bind connect getopt setopt shutdown)))
@@ -51,3 +52,16 @@
 (allow nx733j_modemwd vendor_nx733j_modemwd_prop (file (read open getattr map)))
 ; debugging: let adb shell read the watchdog verdict (restricted = coredomain may read)
 (allow shell_202404 vendor_nx733j_modemwd_prop (file (read open getattr map)))
+; --- stock vendor policy gaps seen under enforcing (vendor->vendor only) ---
+; sensors HAL / init.qcom.sensors.sh keep calibration under /data/vendor/sensors
+(allow vendor_sensors_qti vendor_sensors_vendor_data_file (dir (search getattr open read)))
+(allow vendor_init-qcom-sensors-sh vendor_sensors_vendor_data_file (dir (search getattr)))
+; NFC HAL reads its persist.vendor.nfc.* config
+(allow hal_nfc_default vendor_persist_nfc_prop (file (read open getattr map)))
+; QMS services read their own vendor.qms.* properties
+(allow vendor_qms_0 vendor_qms_prop (file (read open getattr map)))
+(allow vendor_qms_1 vendor_qms_prop (file (read open getattr map)))
+(allow vendor_qms_2 vendor_qms_prop (file (read open getattr map)))
+; audio HAL / power-opt service property reads
+(allow hal_audio_default vendor_pd_locater_dbg_prop (file (read open getattr map)))
+(allow vendor_hal_poweroptservice_qti vendor_soc_name_prop (file (read open getattr map)))
