@@ -41,6 +41,30 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # control HAL. The vendor copy is not reachable from recovery, so ship the recovery build.
 PRODUCT_PACKAGES += android.hardware.boot-service.qti.recovery
 
+# Audio / telephony system props from the stock ZTE system, system_ext and product
+# build.prop that the LOS images do not set. ro.audio.ihaladaptervendorextension_enabled
+# makes the framework use the QTI AIDL audio HAL vendor extension (call state and
+# voice-path parameters); the deep-buffer and offload props match the stock playback setup.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.audio.ihaladaptervendorextension_enabled=true \
+    ro.audio.monitorRotation=true \
+    audio.deep_buffer.media=true \
+    audio.offload.min.duration.secs=30 \
+    audio.offload.video=true \
+    audio.sys.mute.latency.factor=2 \
+    audio.sys.noisy.broadcast.delay=500 \
+    audio.sys.offload.pstimeout.secs=3 \
+    audio.sys.routing.latency=0 \
+    audio.timecheck.timeout_duration_ms=8000 \
+    media.stagefright.audio.deep=false \
+    tunnel.audio.encode=true \
+    use.voice.path.for.pcm.voip=true \
+    ro.telephony.sim_slots.count=2 \
+    bluetooth.hfp.codec_aptx_voice.enabled=true \
+    bluetooth.leaudio.dual_bidirection_swb.supported=true \
+    persist.bluetooth.leaudio.notify.idle.during.call=true \
+    ro.bluetooth.leaudio_offload.supported=true
+
 # Side slider + camera button handling (system_server key handler, see parts/).
 PRODUCT_PACKAGES += NubiaParts
 DEVICE_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay-lineage $(DEVICE_PATH)/overlay
