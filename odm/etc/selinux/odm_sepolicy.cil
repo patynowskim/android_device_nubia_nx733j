@@ -54,8 +54,10 @@
 (allow shell_202404 vendor_nx733j_modemwd_prop (file (read open getattr map)))
 ; --- stock vendor policy gaps seen under enforcing (vendor->vendor only) ---
 ; sensors HAL / init.qcom.sensors.sh keep calibration under /data/vendor/sensors
-(allow vendor_sensors_qti vendor_sensors_vendor_data_file (dir (search getattr open read)))
-(allow vendor_init-qcom-sensors-sh vendor_sensors_vendor_data_file (dir (search getattr)))
+(allow vendor_sensors_qti vendor_sensors_vendor_data_file (dir (search getattr open read write add_name remove_name)))
+(allow vendor_sensors_qti vendor_sensors_vendor_data_file (file (create read write open getattr setattr append unlink rename map)))
+(allow vendor_sensors_qti vendor_sensors_vendor_data_file (fifo_file (create read write open getattr setattr)))
+(allow vendor_init-qcom-sensors-sh vendor_sensors_vendor_data_file (dir (search getattr open read)))
 ; NFC HAL reads its persist.vendor.nfc.* config
 (allow hal_nfc_default vendor_persist_nfc_prop (file (read open getattr map)))
 ; QMS services read their own vendor.qms.* properties
