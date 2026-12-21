@@ -59,6 +59,10 @@ BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/ramdisk/first_stage_ramdisk/fstab.qcom
+# minui: without an explicit format the DRM backend allocates RGB565 dumb buffers while the
+# drawing code writes 32-bit pixels -> gr_clear() runs past the buffer and recovery SIGSEGVs
+# right after the panel turns on (no UI, no adb).
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_SUPER_PARTITION_SIZE := 17179869184
 BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
