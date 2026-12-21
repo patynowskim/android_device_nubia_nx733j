@@ -57,6 +57,7 @@
 (allow vendor_sensors_qti vendor_sensors_vendor_data_file (dir (search getattr open read write add_name remove_name)))
 (allow vendor_sensors_qti vendor_sensors_vendor_data_file (file (create read write open getattr setattr append unlink rename map)))
 (allow vendor_sensors_qti vendor_sensors_vendor_data_file (fifo_file (create read write open getattr setattr)))
+(allow vendor_sensors_qti vendor_sensors_vendor_data_file (file (watch)))
 (allow vendor_init-qcom-sensors-sh vendor_sensors_vendor_data_file (dir (search getattr open read)))
 ; NFC HAL reads its persist.vendor.nfc.* config
 (allow hal_nfc_default vendor_persist_nfc_prop (file (read open getattr map)))
@@ -71,3 +72,14 @@
 ; /data/vendor/nfc, which it must not use (coredomain->vendor data neverallow) -> silence only.
 (allow servicemanager_202404 hal_nfc_default (binder (call)))
 (dontaudit nfc_202404 vendor_nfc_vendor_data_file (dir (search)))
+; qseecomd listeners read the GPT/XBL partitions
+(allow tee vendor_gpt_block_device (blk_file (read open getattr)))
+(allow tee vendor_xbl_block_device (blk_file (read open getattr)))
+; poweropt browses the USB script sysfs dir (perf HAL sys_*_comp reads are vendor neverallow: intended)
+(allow vendor_hal_poweroptservice_qti sysfs_usbscript (dir (search)))
+; vndservicemanager/servicemanager ping vendor services; diag-router stops the logger
+(allow vndservicemanager_202404 vendor_cnd (binder (call)))
+(allow servicemanager_202404 vendor_hal_poweroptservice_qti (binder (call)))
+(allow vendor_diag-router vendor_qlogd (process (signal)))
+(dontaudit init_202404 vendor_qlogd (process (noatsecure)))
+(dontaudit vendor_modprobe self (capability (sys_nice)))
