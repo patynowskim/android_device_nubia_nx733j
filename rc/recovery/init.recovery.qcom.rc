@@ -12,6 +12,9 @@ on early-init
     setprop ro.recovery.ui.max_brightness_file /sys/class/backlight/panel0-backlight/max_brightness
 
 on init
+    # QTI boot control HAL is class early_hal, which recovery's init.rc never starts; fastbootd
+    # and recovery block waiting for IBootControl without it.
+    start vendor.boot-qti
     setprop sys.usb.configfs 1
     setprop sys.usb.controller ${ro.boot.usbcontroller:-a600000.dwc3}
 
@@ -33,3 +36,4 @@ service nx733j_usb_up /system/bin/sh /system/bin/nx733j-usb-up.sh
     seclabel u:r:recovery:s0
     oneshot
     disabled
+

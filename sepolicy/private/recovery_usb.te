@@ -4,3 +4,12 @@ recovery_only(`
   allow ueventd vfat:dir r_dir_perms;
   allow ueventd vfat:file r_file_perms;
 ')
+
+# QTI boot control HAL (android.hardware.boot-service.qti.recovery): it rewrites the slot
+# attributes in the GPT of every UFS LUN. The recovery policy has no vendor part, so the LUNs
+# are plain block_device, which only recovery/init may open (domain.te neverallow), and the
+# recovery domain cannot be a HAL server (hal_neverallows.te). Keep the HAL in its own domain
+# and make only that domain permissive, only in the recovery policy.
+recovery_only(`
+  permissive hal_bootctl_default;
+')
